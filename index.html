@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MedScript: book, prescribe, bill. One screen for your whole OPD.</title>
-<meta name="description" content="One appointment card runs the whole OPD visit: QR booking, prescription, bill, payment and stock. Built by an orthopaedic surgeon. Rs 3,999 a year, 7-day money-back.">
+<meta name="description" content="One appointment card runs the whole OPD visit: QR booking, prescription, bill, payment and stock. Built by an orthopaedic surgeon. Plans from Rs 299 a month.">
 <meta name="theme-color" content="#0B6B5E">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="MedScript: book, prescribe, bill. One screen for your whole OPD.">
-<meta property="og:description" content="One appointment card runs the visit. Rs 3,999 a year, 7-day money-back.">
+<meta property="og:description" content="One appointment card runs the visit. Plans from Rs 299 a month.">
 <meta property="og:image" content="https://medscript.co.in/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,10 +150,15 @@ img{max-width:100%}
 .maker p{margin:0 0 10px;font-size:19px;max-width:34em}
 
 /* price */
-.price{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:50px;align-items:center}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:860px;align-items:stretch}
+.pname{font:700 18px/1 var(--disp);margin:0 0 14px}
+.was{margin:0;color:var(--mut);text-decoration:line-through;font:500 20px/1 var(--body)}
+.pcard.best{border:2px solid var(--t6)}
+.pcard{display:flex;flex-direction:column}
+.pcard ul{flex:1}
 .pcard{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:34px;position:relative;box-shadow:0 24px 50px -26px rgba(6,48,43,.35)}
 .pbadge{position:absolute;top:-14px;right:22px;background:var(--t7);color:#fff;font:700 13px/1 var(--body);padding:9px 14px;border-radius:99px}
-.pcard .amt{font:800 66px/1 var(--disp);letter-spacing:-.06em;margin:6px 0 2px}
+.pcard .amt{font:800 52px/1 var(--disp);letter-spacing:-.05em;margin:6px 0 4px}
 .pcard .amt small{font:500 18px/1 var(--body);letter-spacing:0;color:var(--mut)}
 .pcard .for{color:var(--mut);margin:0 0 20px}
 .pcard ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:11px}
@@ -191,7 +196,7 @@ footer a{color:#fff}
 @media (max-width:900px){
   .hero-in{grid-template-columns:1fr;padding-top:32px;padding-bottom:52px}
   .usp{grid-template-columns:1fr}
-  .vs,.panel.on,.price{grid-template-columns:1fr}
+  .vs,.panel.on,.plans{grid-template-columns:1fr}
   .maker{grid-template-columns:1fr;padding:30px}
   .top-nav a.l{display:none}
   .sec{padding:60px 0}
@@ -385,13 +390,13 @@ footer a{color:#fff}
 
 <section class="sec" id="price" style="padding-top:0"><div class="wrap">
   <h2>Simple pricing</h2>
-  <p class="lead">If MedScript is not right for you in the first 7 days, you get your money back.</p>
-  <div class="price">
+  <p class="lead">Everything is included in both plans. Pick monthly or save with yearly.</p>
+  <div class="plans">
     <div class="pcard">
-      <span class="pbadge">Founding price: first 10 doctors</span>
-      <p class="for" style="margin:0">Per doctor</p>
-      <p class="amt">&#8377;3,999 <small>a year</small></p>
-      <p class="for">Pay by UPI</p>
+      <p class="pname">Monthly</p>
+      <p class="was">&#8377;399</p>
+      <p class="amt">&#8377;299 <small>a month</small></p>
+      <p class="for">Per doctor. Pay by UPI.</p>
       <ul>
         <li>Prescriptions, bills, stock and reports</li>
         <li>Appointments with QR booking</li>
@@ -399,19 +404,31 @@ footer a{color:#fff}
         <li>Setup with you on a 15-minute call</li>
         <li>Email and phone support</li>
       </ul>
-      <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript%20(founding%20offer)" target="_blank" rel="noopener">Get MedScript</a>
-      <p class="fine">7-day money-back guarantee</p>
+      <a class="btn btn-ghost" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript%20(monthly%20plan)" target="_blank" rel="noopener">Get monthly plan</a>
     </div>
-    <div>
-      <h3 style="font:800 26px/1.15 var(--disp);letter-spacing:-.03em;margin:0 0 18px">How you start</h3>
-      <ol class="steps">
-        <li>Message us on WhatsApp.</li>
-        <li>Pay by UPI.</li>
-        <li>We set up your clinic together on a short call.</li>
-        <li>You see your first patient with MedScript.</li>
-      </ol>
+    <div class="pcard best">
+      <span class="pbadge">Best value</span>
+      <p class="pname">Yearly</p>
+      <p class="was">&#8377;4,999</p>
+      <p class="amt">&#8377;2,999 <small>a year</small></p>
+      <p class="for">Per doctor. About &#8377;250 a month.</p>
+      <ul>
+        <li>Prescriptions, bills, stock and reports</li>
+        <li>Appointments with QR booking</li>
+        <li>Sync across your phone and laptop</li>
+        <li>Setup with you on a 15-minute call</li>
+        <li>Email and phone support</li>
+      </ul>
+      <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript%20(yearly%20plan)" target="_blank" rel="noopener">Get yearly plan</a>
     </div>
   </div>
+  <h3 style="font:800 24px/1.15 var(--disp);letter-spacing:-.03em;margin:44px 0 16px">How you start</h3>
+  <ol class="steps">
+    <li>Message us on WhatsApp.</li>
+    <li>Pay by UPI.</li>
+    <li>We set up your clinic together on a short call.</li>
+    <li>You see your first patient with MedScript.</li>
+  </ol>
 </div></section>
 
 <section class="sec" id="faq" style="padding-top:0"><div class="wrap">
@@ -421,7 +438,6 @@ footer a{color:#fff}
     <details><summary>Where is my patient data?</summary><p>On your own device, and copied to your own private account if you turn on sync. Other doctors never see it. Appointments booked by QR hold only name, age, mobile, time, token and reason.</p></details>
     <details><summary>Does it send WhatsApp messages by itself?</summary><p>No. Each message opens in WhatsApp with the text ready, and you press send. Nothing goes out without you.</p></details>
     <details><summary>Is it only for orthopaedics?</summary><p>It started with orthopaedics and has ortho tools, but prescriptions, billing, stock and appointments work for any OPD.</p></details>
-    <details><summary>Is there a free trial?</summary><p>No free trial. Instead there is a 7-day money-back guarantee, so you can try it on real patients without risk.</p></details>
     <details><summary>How do I get help?</summary><p>Email <a href="mailto:orthovault1@gmail.com">orthovault1@gmail.com</a> or message us on WhatsApp. There is also a step-by-step user guide inside the app.</p></details>
   </div>
 </div></section>
@@ -431,7 +447,7 @@ footer a{color:#fff}
   <p>A 15-minute call. We show you MedScript and set up your clinic together.</p>
   <div class="row">
     <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo" target="_blank" rel="noopener">Book a 15-minute demo</a>
-    <a class="btn btn-ghost" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript" target="_blank" rel="noopener">Get MedScript, &#8377;3,999/year</a>
+    <a class="btn btn-ghost" href="#price">See plans, from &#8377;299/month</a>
   </div>
 </div></section>
 </main>
