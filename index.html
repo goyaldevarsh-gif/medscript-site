@@ -513,6 +513,18 @@ footer a{color:#fff}
   </div>
 </div></section>
 
+<section class="sec" id="contact" style="padding-top:0"><div class="wrap">
+  <h2>Send us a message</h2>
+  <p style="max-width:38em;color:var(--mut)">A question, feedback or a complaint. Write it here and we reply within a working day.</p>
+  <form id="cf" style="max-width:560px;margin-top:18px;display:grid;gap:12px">
+    <input id="cf-r" type="text" placeholder="Your email or phone, so we can reply" autocomplete="email" required style="padding:14px;border:2px solid var(--line);border-radius:12px;font:inherit">
+    <textarea id="cf-m" rows="5" placeholder="Your message" required style="padding:14px;border:2px solid var(--line);border-radius:12px;font:inherit"></textarea>
+    <input id="cf-h" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button class="btn btn-or" type="submit" id="cf-b">Send message</button>
+    <p id="cf-s" role="status" style="margin:0;font-weight:700"></p>
+  </form>
+</div></section>
+
 <section class="final"><div class="wrap">
   <h2>Start with your next patient</h2>
   <p>Create your account, use everything free for 30 days and see your first patient today.</p>
@@ -532,7 +544,7 @@ footer a{color:#fff}
   <p>MedScript is an aid for doctors. The doctor is responsible for every prescription and decision.</p>
 </div></footer>
 
-<div class="sticky"><a class="btn btn-or" href="#price">See plans and pay online</a></div>
+<div class="sticky"><a class="btn btn-or" href="#price">Start free for 30 days</a></div>
 
 <script>
 (function(){
@@ -602,6 +614,23 @@ footer a{color:#fff}
     document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(timer);else sched();});
     dots[0].setAttribute('aria-current','true'); sched();
   })();
+
+
+  /* CONTACT FORM */
+  var cf=document.getElementById('cf');
+  if(cf){cf.addEventListener('submit',function(e){
+    e.preventDefault();
+    var st=document.getElementById('cf-s'),b=document.getElementById('cf-b'),r=document.getElementById('cf-r').value.trim(),m=document.getElementById('cf-m').value.trim();
+    if(document.getElementById('cf-h').value){return;}
+    if(!r||!m){st.textContent='Please fill in both boxes.';st.style.color='#b42318';return;}
+    b.disabled=true;st.style.color='';st.textContent='Sending...';
+    fetch('https://formsubmit.co/ajax/support@medscript.co.in',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:'MedScript website message',_template:'table',_captcha:'false',name:'Website message',email:r.indexOf('@')>0?r:'noreply@medscript.co.in',reply_contact:r,message:m})})
+    .then(function(x){return x.json().then(function(j){return x.ok&&(j.success===true||j.success==='true');});})
+    .then(function(ok){if(ok){cf.reset();st.style.color='#067647';st.textContent='Sent. We will reply within a working day.';}else{throw 0;}})
+    .catch(function(){st.style.color='#b42318';st.textContent='Could not send. Please email support@medscript.co.in.';})
+    .then(function(){b.disabled=false;});
+  });}
 
   /* PAYMENT LINKS: paste your payment page URLs here. Empty = falls back to an email request. */
   var PAY={monthly:'https://rzp.io/rzp/aDsEXsRC',yearly:'https://rzp.io/rzp/4ksXUSp'};
