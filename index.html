@@ -600,7 +600,7 @@ footer a{color:#fff}
   })();
 
   /* PAYMENT LINKS: paste your payment page URLs here. Empty = falls back to an email request. */
-  var PAY={monthly:'',yearly:''};
+  var PAY={monthly:'https://rzp.io/rzp/aDsEXsRC',yearly:'https://rzp.io/rzp/4ksXUSp'};
   [].slice.call(document.querySelectorAll('[data-buy]')).forEach(function(a){
     var k=a.getAttribute('data-buy');
     if(PAY[k]){a.href=PAY[k];a.target='_blank';a.rel='noopener';}
