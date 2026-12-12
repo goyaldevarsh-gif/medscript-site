@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Welcome to MedScript</title>
+<meta name="theme-color" content="#0B6B5E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0C1B1A;--mut:#4A5F5C;--line:#D5E5E0;--t9:#06302B;--t7:#0B6B5E;--t6:#0F8A78;--mint:#E3F5EF;--or:#FF7A1A;
+--disp:"Sora","Helvetica Neue",Arial,sans-serif;--body:"DM Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--mint),#fff 420px);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px 60px}
+header{display:flex;align-items:center;gap:11px;padding:22px 0;font:800 22px/1 var(--disp);letter-spacing:-.04em}
+header img{width:38px;height:38px;border-radius:10px}
+.tick{width:56px;height:56px;border-radius:50%;background:var(--t6);display:grid;place-items:center;margin:14px 0 18px}
+.tick svg{width:28px;height:28px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+h1{font:800 clamp(30px,6vw,44px)/1.08 var(--disp);letter-spacing:-.045em;margin:0 0 12px}
+.lead{font-size:19px;color:var(--mut);margin:0 0 26px}
+.btn{display:inline-flex;justify-content:center;align-items:center;font:700 17px/1 var(--body);padding:18px 28px;border-radius:10px;background:var(--or);color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.btn:hover{background:#FF8A36}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin:30px 0 0;box-shadow:0 14px 30px -20px rgba(6,48,43,.3)}
+.card h2{font:800 22px/1.2 var(--disp);letter-spacing:-.03em;margin:0 0 14px}
+.card h3{font:700 17px/1.3 var(--disp);margin:18px 0 6px}
+ol{margin:0;padding-left:22px}
+li{margin:6px 0}
+.small{color:var(--mut);font-size:15px}
+a{color:var(--t7)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="icon-192.png" alt="" width="38" height="38">MedScript</header>
+  <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>Payment received. Welcome to MedScript.</h1>
+  <p class="lead">Open the app, install it on your phone or laptop, and finish the short setup. It takes about five minutes.</p>
+  <a class="btn" id="open" href="https://goyaldevarsh-gif.github.io/MedScript/">Open MedScript</a>
+
+  <div class="card">
+    <h2>Install it like an app</h2>
+    <h3>Android phone (Chrome)</h3>
+    <p class="small" style="margin:0">Open the app, tap the three-dot menu, then Install app or Add to Home screen.</p>
+    <h3>iPhone (Safari)</h3>
+    <p class="small" style="margin:0">Open the app in Safari, tap the Share button, then Add to Home Screen.</p>
+    <h3>Laptop (Chrome or Edge)</h3>
+    <p class="small" style="margin:0">Open the app and click the install icon at the right end of the address bar.</p>
+  </div>
+
+  <div class="card">
+    <h2>First five minutes</h2>
+    <ol>
+      <li>Open MedScript and choose Orthopaedics.</li>
+      <li>Fill in your name, clinic and fees. Add your signature if you like.</li>
+      <li>Tap New Prescription and see your first patient.</li>
+    </ol>
+  </div>
+
+  <p class="small" style="margin-top:28px">Need help or want a setup call? Email <a href="mailto:orthovault1@gmail.com?subject=MedScript%20setup%20help">orthovault1@gmail.com</a> and we will reply within a working day. Keep your Razorpay payment receipt for your records.</p>
+</div>
+</body>
+</html>
