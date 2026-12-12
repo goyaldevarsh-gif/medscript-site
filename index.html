@@ -1,1674 +1,496 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f7fa">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedScript: book, prescribe, bill. One screen for your whole OPD.</title>
+<meta name="description" content="One appointment card runs the whole OPD visit: QR booking, prescription, bill, payment and stock. Built by an orthopaedic surgeon. Rs 3,999 a year, 7-day money-back.">
+<meta name="theme-color" content="#0B6B5E">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta property="og:title" content="MedScript: your entire OPD in one simple app">
-<meta property="og:description" content="Prescriptions, appointments, billing and stock for Indian clinics.">
+<meta property="og:title" content="MedScript: book, prescribe, bill. One screen for your whole OPD.">
+<meta property="og:description" content="One appointment card runs the visit. Rs 3,999 a year, 7-day money-back.">
 <meta property="og:image" content="https://medscript.co.in/icon-512.png">
-<meta name="description" content="MedScript brings prescriptions, appointments, billing and clinic stock into one simple app for Indian doctors. Built by an orthopaedic surgeon in Jaipur.">
-<title>MedScript — Your entire OPD, in one place.</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --ink: #142b43;
-  --ink2: #30475d;
-  --blue: #1768d5;
-  --blue-dark: #1054b3;
-  --blue-light: #eaf2fd;
-  --teal: #087f76;
-  --green-light: #e8f5f1;
-  --paper: #ffffff;
-  --bg: #f5f7fa;
-  --line: #dce3eb;
-  --muted: #6e7e8e;
-  --red: #c44343;
-  --shadow: 0 18px 55px rgba(22, 47, 76, .09);
-  --font: 'DM Sans', sans-serif;
-  --display: 'Manrope', sans-serif;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font);
-  -webkit-font-smoothing: antialiased;
-}
-
-a { color: inherit; text-decoration: none; }
-
-button { font: inherit; }
-
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid #f2a900;
-  outline-offset: 4px;
-}
-
-.container {
-  width: min(1160px, calc(100% - 48px));
-  margin: auto;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  color: var(--blue);
-  margin-bottom: 19px;
-}
-
-.eyebrow::before {
-  content: "";
-  height: 2px;
-  width: 23px;
-  background: var(--blue);
-}
-
-h1, h2, h3, p { margin-top: 0; }
-
-h1, h2, h3 {
-  font-family: var(--display);
-  letter-spacing: -.045em;
-}
-
-h1 {
-  font-size: clamp(42px, 6.1vw, 72px);
-  line-height: 1.06;
-  font-weight: 800;
-  max-width: 680px;
-  margin-bottom: 24px;
-}
-
-h2 {
-  font-size: clamp(34px, 4vw, 49px);
-  line-height: 1.13;
-  font-weight: 800;
-  margin-bottom: 18px;
-}
-
-h3 {
-  font-size: 20px;
-  line-height: 1.3;
-}
-
-p {
-  line-height: 1.75;
-  color: var(--muted);
-}
-
-.blue { color: var(--blue); }
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  min-height: 54px;
-  padding: 0 24px;
-  background: var(--blue);
-  color: white;
-  border: 1px solid var(--blue);
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background .2s, transform .2s;
-}
-
-.btn:hover {
-  background: var(--blue-dark);
-  transform: translateY(-2px);
-}
-
-.btn.secondary {
-  background: white;
-  color: var(--ink);
-  border-color: var(--line);
-}
-
-.btn.secondary:hover { background: var(--blue-light); }
-
-.btn.full { width: 100%; }
-
-/* Navigation */
-
-header {
-  height: 76px;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  background: rgba(255,255,255,.94);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(12px);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-family: var(--display);
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -.8px;
-}
-
-.brand-mark {
-  height: 37px;
-  width: 37px;
-  background: var(--ink);
-  display: grid;
-  place-items: center;
-  color: white;
-  font-size: 20px;
-  font-weight: 800;
-  border-radius: 9px;
-  object-fit: cover;
-}
-
-.brand span span { color: var(--blue); }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink2);
-}
-
-.nav-links a:hover { color: var(--blue); }
-
-.nav .btn {
-  min-height: 43px;
-  padding: 0 17px;
-  font-size: 12px;
-}
-
-/* Hero */
-
-.hero {
-  padding: 85px 0 90px;
-  overflow: hidden;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: .92fr 1.08fr;
-  align-items: center;
-  gap: 65px;
-}
-
-.hero-copy p {
-  font-size: 17px;
-  max-width: 490px;
-  margin-bottom: 28px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.hero-note {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 19px;
-}
-
-.hero-note strong { color: var(--ink); }
-
-.trust-line {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-top: 30px;
-  font-size: 12px;
-  color: var(--ink2);
-}
-
-.trust-line span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.check {
-  color: var(--teal);
-  font-weight: 800;
-}
-
-/* Interactive OPD demo */
-
-.demo-wrap {
-  position: relative;
-  min-width: 0;
-}
-
-.demo-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--blue);
-  margin-bottom: 12px;
-  letter-spacing: .05em;
-}
-
-.demo {
-  background: white;
-  border: 1px solid #d8e1ea;
-  box-shadow: var(--shadow);
-  position: relative;
-}
-
-.demo-top {
-  padding: 19px 22px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.demo-title {
-  font-family: var(--display);
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.live {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--teal);
-}
-
-.live::before {
-  content: "";
-  height: 7px;
-  width: 7px;
-  background: #13a58e;
-  border-radius: 50%;
-}
-
-.demo-patient {
-  padding: 23px 24px 18px;
-  background: #fbfcfe;
-}
-
-.patient-label {
-  font-size: 10px;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.patient-name {
-  font-family: var(--display);
-  font-size: 22px;
-  font-weight: 800;
-  margin-bottom: 5px;
-}
-
-.patient-meta {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.workflow {
-  padding: 22px 24px 15px;
-}
-
-.workflow-track {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  position: relative;
-  gap: 0;
-}
-
-.workflow-track::before {
-  content: "";
-  height: 2px;
-  position: absolute;
-  top: 14px;
-  left: 10%;
-  right: 10%;
-  background: var(--line);
-}
-
-.step {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 9px;
-  background: none;
-  border: 0;
-  padding: 0 2px;
-  cursor: pointer;
-  color: var(--muted);
-  min-width: 0;
-}
-
-.step-dot {
-  width: 29px;
-  height: 29px;
-  border: 2px solid #d4dfe9;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: white;
-  font-size: 10px;
-  font-weight: 800;
-  z-index: 1;
-}
-
-.step-name {
-  font-size: 10px;
-  font-weight: 600;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.step.active { color: var(--blue); }
-
-.step.active .step-dot {
-  border-color: var(--blue);
-  background: var(--blue);
-  color: white;
-}
-
-.step.completed .step-dot {
-  border-color: var(--teal);
-  background: var(--teal);
-  color: white;
-}
-
-.demo-content {
-  min-height: 174px;
-  padding: 21px 24px;
-  margin: 0 24px;
-  background: #f6f9fc;
-  border-left: 3px solid var(--blue);
-}
-
-.content-heading {
-  font-family: var(--display);
-  font-size: 17px;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-
-.content-desc {
-  font-size: 12px;
-  line-height: 1.65;
-  margin-bottom: 14px;
-}
-
-.demo-detail {
-  display: inline-flex;
-  align-items: center;
-  background: white;
-  border: 1px solid var(--line);
-  padding: 7px 10px;
-  font-size: 11px;
-  color: var(--ink2);
-  margin: 3px 3px 0 0;
-}
-
-.demo-bottom {
-  padding: 20px 24px 23px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.demo-bottom .btn {
-  min-height: 43px;
-  padding: 0 17px;
-  font-size: 12px;
-}
-
-.demo-counter {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.demo-hint {
-  font-size: 11px;
-  color: var(--muted);
-  text-align: center;
-  padding: 0 20px 17px;
-}
-
-.demo-watermark {
-  position: absolute;
-  right: -20px;
-  bottom: -23px;
-  background: var(--teal);
-  color: white;
-  padding: 13px 17px;
-  font-size: 11px;
-  font-weight: 700;
-  transform: rotate(-3deg);
-  box-shadow: 0 5px 18px rgba(0,0,0,.12);
-}
-
-/* Workflow strip */
-
-.workflow-strip {
-  background: var(--ink);
-  color: white;
-  padding: 26px 0;
-}
-
-.strip-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.strip-item {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.strip-number {
-  color: #7eafea;
-  font-family: var(--display);
-  font-size: 21px;
-  font-weight: 800;
-}
-
-/* Features */
-
-.section {
-  padding: 100px 0;
-}
-
-.section-intro {
-  max-width: 630px;
-  margin-bottom: 50px;
-}
-
-.section-intro p {
-  font-size: 16px;
-}
-
-.feature-list {
-  border-top: 1px solid var(--line);
-}
-
-.feature-row {
-  display: grid;
-  grid-template-columns: 65px 230px 1fr;
-  gap: 25px;
-  padding: 27px 10px;
-  border-bottom: 1px solid var(--line);
-  align-items: start;
-  transition: background .2s;
-}
-
-.feature-row:hover { background: white; }
-
-.feature-number {
-  font-family: var(--display);
-  font-size: 15px;
-  color: var(--blue);
-  font-weight: 800;
-  padding-top: 3px;
-}
-
-.feature-row h3 {
-  font-size: 19px;
-  margin: 0;
-}
-
-.feature-row p {
-  font-size: 14px;
-  margin: 0;
-  max-width: 600px;
-}
-
-.feature-tags {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tag {
-  font-size: 10px;
-  padding: 5px 9px;
-  background: var(--blue-light);
-  color: var(--blue-dark);
-  font-weight: 600;
-}
-
-/* About */
-
-.about {
-  background: #eaf0f6;
-  padding: 90px 0;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 75px;
-  align-items: center;
-}
-
-.doctor-card {
-  background: white;
-  border: 1px solid #d9e1e9;
-  padding: 35px;
-  position: relative;
-  box-shadow: 0 12px 35px rgba(20,43,67,.06);
-}
-
-.doctor-mark {
-  width: 65px;
-  height: 65px;
-  display: grid;
-  place-items: center;
-  background: var(--ink);
-  color: white;
-  font-family: var(--display);
-  font-size: 22px;
-  font-weight: 800;
-  margin-bottom: 25px;
-}
-
-.doctor-card h3 {
-  font-size: 23px;
-  margin-bottom: 6px;
-}
-
-.doctor-card p {
-  font-size: 12px;
-  margin: 0;
-}
-
-.doctor-stamp {
-  border: 2px solid var(--teal);
-  color: var(--teal);
-  padding: 9px 12px;
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  transform: rotate(-4deg);
-  margin-top: 26px;
-}
-
-.about-copy p {
-  font-size: 15px;
-  max-width: 540px;
-}
-
-.about-quote {
-  border-left: 3px solid var(--blue);
-  padding-left: 20px;
-  color: var(--ink);
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 19px;
-  line-height: 1.5;
-  margin-top: 27px;
-}
-
-/* Pricing */
-
-.pricing {
-  padding: 100px 0;
-  background: white;
-}
-
-.price-layout {
-  display: grid;
-  grid-template-columns: 1fr .85fr;
-  gap: 65px;
-  align-items: center;
-}
-
-.price-copy p { max-width: 470px; }
-
-.price-paper {
-  background: #f6f9fc;
-  border: 1px solid var(--line);
-  padding: 34px;
-  position: relative;
-}
-
-.price-paper::before,
-.price-paper::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 10px);
-}
-
-.price-paper::before { top: 0; }
-.price-paper::after { bottom: 0; }
-
-.price-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--blue);
-  margin-bottom: 19px;
-}
-
-.price-amount {
-  font-family: var(--display);
-  font-size: clamp(45px, 6vw, 62px);
-  letter-spacing: -.06em;
-  font-weight: 800;
-  line-height: 1;
-  margin-bottom: 7px;
-}
-
-.price-amount small {
-  font-size: 17px;
-  letter-spacing: 0;
-}
-
-.price-sub {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.price-divider {
-  border-top: 1px dashed #b9c8d8;
-  margin: 25px 0;
-}
-
-.price-list {
-  display: grid;
-  gap: 13px;
-  margin-bottom: 27px;
-}
-
-.price-list div {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-size: 13px;
-  color: var(--ink2);
-}
-
-.price-list span { color: var(--teal); font-weight: 800; }
-
-.money-back {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 15px;
-  text-align: center;
-}
-
-.terms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
-}
-
-.term {
-  background: var(--green-light);
-  color: #12685e;
-  padding: 9px 12px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-/* FAQ */
-
-.faq {
-  padding: 100px 0;
-}
-
-.faq-layout {
-  display: grid;
-  grid-template-columns: .7fr 1.3fr;
-  gap: 75px;
-}
-
-.faq-list {
-  border-top: 1px solid var(--line);
-}
-
-.faq-item {
-  border-bottom: 1px solid var(--line);
-}
-
-.faq-question {
-  background: none;
-  border: none;
-  width: 100%;
-  text-align: left;
-  padding: 22px 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.faq-question span:last-child {
-  font-size: 21px;
-  color: var(--blue);
-  transition: transform .2s;
-}
-
-.faq-answer {
-  display: none;
-  padding: 0 35px 20px 0;
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--muted);
-}
-
-.faq-item.open .faq-answer { display: block; }
-
-.faq-item.open .faq-question span:last-child {
-  transform: rotate(45deg);
-}
-
-/* Final CTA */
-
-.final-cta {
-  padding: 90px 0;
-  background: var(--ink);
-  color: white;
-  position: relative;
-  overflow: hidden;
-}
-
-.cta-grid {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-}
-
-.final-cta h2 {
-  color: white;
-  max-width: 650px;
-}
-
-.final-cta p {
-  color: #bac8d6;
-  max-width: 500px;
-  margin-bottom: 0;
-}
-
-.final-cta .eyebrow { color: #83b8ff; }
-
-.final-cta .eyebrow::before { background: #83b8ff; }
-
-.cta-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 235px;
-}
-
-.cta-actions .btn.secondary {
-  background: transparent;
-  border-color: #5b7187;
-  color: white;
-}
-
-.cta-actions .btn.secondary:hover {
-  background: #29415a;
-}
-
-/* Footer */
-
-footer {
-  background: #102338;
-  color: #d1dbe5;
-  padding: 35px 0;
-}
-
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 25px;
-  align-items: center;
-  flex-wrap: wrap;
-  padding-bottom: 28px;
-  border-bottom: 1px solid #33495e;
-}
-
-.footer-brand { color: white; }
-
-.footer-copy {
-  font-size: 11px;
-  color: #aab9c7;
-  margin-top: 10px;
-}
-
-.footer-links {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-  font-size: 12px;
-}
-
-.footer-links a:hover { color: white; }
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-  padding-top: 22px;
-  font-size: 11px;
-  color: #94a6b7;
-}
-
-/* Responsive */
-
-@media(max-width: 900px) {
-  .hero-grid { gap: 35px; }
-  .about-grid, .price-layout, .faq-layout { gap: 40px; }
-  .nav-links { gap: 16px; }
-}
-
-@media(max-width: 700px) {
-  .container { width: min(100% - 34px, 500px); }
-
-  header { height: 66px; }
-
-  .brand { font-size: 21px; }
-
-  .brand-mark { width: 34px; height: 34px; }
-
-  .nav-links { display: none; }
-
-  .nav .btn {
-    min-height: 41px;
-    padding: 0 13px;
-    font-size: 11px;
-  }
-
-  .hero { padding: 55px 0 65px; }
-
-  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
-
-  h1 { font-size: clamp(43px, 11vw, 57px); }
-
-  .hero-copy p { font-size: 15px; }
-
-  .hero-actions { display: grid; grid-template-columns: 1fr; }
-
-  .hero-actions .btn { width: 100%; }
-
-  .trust-line { gap: 12px; }
-
-  .demo-watermark { right: -4px; bottom: -17px; }
-
-  .demo-top { padding: 16px; }
-
-  .demo-patient { padding: 19px 17px 15px; }
-
-  .workflow { padding: 19px 10px 14px; }
-
-  .step-name { font-size: 9px; }
-
-  .step-dot { width: 27px; height: 27px; }
-
-  .workflow-track::before { top: 13px; }
-
-  .demo-content { margin: 0 15px; padding: 18px 16px; min-height: 170px; }
-
-  .demo-bottom { padding: 17px 15px 18px; }
-
-  .demo-bottom .btn { padding: 0 13px; }
-
-  .demo-hint { font-size: 10px; }
-
-  .strip-inner { justify-content: flex-start; gap: 19px 27px; }
-
-  .strip-item { font-size: 11px; }
-
-  .section, .pricing, .faq { padding: 72px 0; }
-
-  .section-intro { margin-bottom: 32px; }
-
-  .feature-row {
-    grid-template-columns: 32px 1fr;
-    gap: 8px 14px;
-    padding: 22px 5px;
-  }
-
-  .feature-row > div:last-child { grid-column: 2; }
-
-  .feature-row p { font-size: 13px; }
-
-  .feature-row h3 { font-size: 17px; }
-
-  .feature-number { font-size: 13px; }
-
-  .about { padding: 70px 0; }
-
-  .about-grid { grid-template-columns: 1fr; gap: 38px; }
-
-  .doctor-card { padding: 28px; }
-
-  .about-copy p { font-size: 14px; }
-
-  .price-layout { grid-template-columns: 1fr; gap: 35px; }
-
-  .price-paper { padding: 26px 22px; }
-
-  .price-amount { font-size: 56px; }
-
-  .faq-layout { grid-template-columns: 1fr; gap: 22px; }
-
-  .faq-question { font-size: 13px; }
-
-  .cta-grid { flex-direction: column; align-items: flex-start; }
-
-  .final-cta { padding: 70px 0; }
-
-  .cta-actions { width: 100%; }
-
-  .footer-top { align-items: flex-start; flex-direction: column; }
-
-  .footer-bottom { flex-direction: column; }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-  }
+:root{
+  --ink:#0C1B1A; --mut:#4A5F5C; --line:#D5E5E0;
+  --t9:#06302B; --t7:#0B6B5E; --t6:#0F8A78; --mint:#E3F5EF; --mint2:#CDEFE5;
+  --or:#FF7A1A; --or2:#E86500; --white:#fff; --warn:#FFF3E6;
+  --disp:"Sora","Helvetica Neue",Arial,sans-serif;
+  --body:"DM Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 16px/1 var(--body);padding:17px 26px;border-radius:12px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.btn-or{background:var(--or);color:var(--ink);box-shadow:0 6px 0 var(--or2)}
+.btn-or:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--or2)}
+.btn-or:active{transform:translateY(6px);box-shadow:0 0 0 var(--or2)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-white{background:#fff;color:var(--t9)}
+.btn-white:hover{background:var(--mint)}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:800 22px/1 var(--disp);letter-spacing:-.04em}
+.brand img{width:38px;height:38px;border-radius:10px}
+.top-nav{display:flex;align-items:center;gap:26px}
+.top-nav a.l{font-weight:500;text-decoration:none;color:var(--mut)}
+.top-nav a.l:hover{color:var(--ink)}
+.top .btn{padding:12px 18px;font-size:15px;box-shadow:0 4px 0 var(--or2)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--mint) 0,#fff 100%)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:84px}
+.hero h1{font:800 clamp(40px,6vw,72px)/1.02 var(--disp);letter-spacing:-.05em;margin:0 0 20px}
+.hero h1 span{display:block}
+.pain{font:700 19px/1.35 var(--disp);color:var(--t7);margin:0 0 12px;letter-spacing:-.02em}
+.offer{margin:0 0 22px;font-size:15px;color:var(--mut)}
+.offer b{color:var(--ink)}
+.hero .sub{font-size:20px;line-height:1.5;color:var(--mut);max-width:30em;margin:0 0 28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:500}
+.ticks li{display:flex;gap:10px;align-items:center}
+.ticks li:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--t6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* phone demo */
+.stage{position:relative;display:grid;place-items:center;padding:34px 0}
+.blob{position:absolute;inset:6% 4%;background:var(--t7);border-radius:42% 58% 55% 45%/50% 45% 55% 50%;animation:morph 14s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:58% 42% 45% 55%/45% 58% 42% 55%;transform:rotate(6deg)}}
+.phone{position:relative;width:min(310px,86vw);background:#fff;border:10px solid var(--ink);border-radius:36px;padding:14px 14px 16px;box-shadow:0 30px 60px -20px rgba(6,48,43,.55);cursor:pointer}
+.ph-top{display:flex;justify-content:space-between;align-items:center;font:700 14px/1 var(--disp);margin-bottom:10px}
+.ph-sample{font:600 11px/1 var(--body);background:var(--mint2);color:var(--t9);padding:4px 8px;border-radius:99px}
+.ph-prog{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:12px}
+.ph-prog i{height:5px;border-radius:3px;background:var(--line);transition:background .3s}
+.ph-prog i.on{background:var(--t6)}
+.ph-card{border:2px solid var(--ink);border-radius:14px;padding:11px 12px;margin-bottom:10px}
+.ph-name{font:700 16px/1.2 var(--disp);margin:0}
+.ph-meta{font-size:12px;color:var(--mut);margin:2px 0 0}
+.ph-chip{display:inline-block;margin-top:8px;font:700 11px/1 var(--body);padding:5px 9px;border-radius:99px;background:var(--or);color:var(--ink)}
+.ph-body{min-height:168px;background:var(--mint);border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;line-height:1.45;overflow:hidden}
+.ph-body>div{animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ph-body b{display:block;font:700 13px/1.3 var(--disp);margin-bottom:4px}
+.ph-line{display:block;clip-path:inset(0 100% 0 0);animation:type .9s steps(18) forwards;animation-delay:var(--d,0s);font-weight:500}
+@keyframes type{to{clip-path:inset(0 0 0 0)}}
+.ph-row{display:flex;justify-content:space-between;padding:2px 0}
+.ph-row.tot{border-top:1.5px solid var(--ink);margin-top:5px;padding-top:5px;font-weight:700}
+.ph-big{font:800 22px/1 var(--disp)}
+.ph-check{width:46px;height:46px;display:block;margin:2px 0 8px}
+.ph-check circle{fill:var(--t6)}
+.ph-check path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .15s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ph-btn{width:100%;font:700 15px/1 var(--body);padding:14px;border-radius:11px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.ph-btn:hover{background:var(--t7)}
+.ph-hint{text-align:center;font-size:11px;color:var(--mut);margin:8px 0 0}
+.float{position:absolute;z-index:3;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;font:700 13px/1.2 var(--disp);box-shadow:4px 4px 0 var(--ink);animation:bob 4s ease-in-out infinite}
+.float small{display:block;font:500 11px/1.3 var(--body);color:var(--mut)}
+.f1{left:-26px;top:14%;transform:rotate(-4deg)}
+.f2{right:-22px;bottom:14%;transform:rotate(3deg);animation-delay:-2s}
+@keyframes bob{50%{translate:0 -8px}}
+
+/* USP band */
+.band{background:var(--t9);color:#fff;padding:72px 0}
+.band h2{font:800 clamp(28px,4vw,44px)/1.08 var(--disp);letter-spacing:-.04em;margin:0 0 36px;max-width:16em}
+.usp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.usp-i{background:var(--t7);border-radius:18px;padding:26px;transition:transform .2s,background .2s}
+.usp-i:hover{transform:translateY(-6px);background:var(--t6)}
+.usp-i h3{font:700 22px/1.2 var(--disp);letter-spacing:-.03em;margin:0 0 10px}
+.usp-i p{margin:0;color:#D6F1EA}
+.usp-n{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--or);color:var(--ink);font:800 20px/1 var(--disp);margin-bottom:16px}
+
+/* generic section */
+.sec{padding:84px 0}
+.sec h2{font:800 clamp(30px,4.4vw,48px)/1.06 var(--disp);letter-spacing:-.045em;margin:0 0 14px;max-width:15em}
+.lead{font-size:19px;color:var(--mut);max-width:34em;margin:0 0 40px}
+
+/* before after */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vs-c{border-radius:20px;padding:28px}
+.vs-c h3{font:700 22px/1.2 var(--disp);letter-spacing:-.03em;margin:0 0 16px}
+.vs-c ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vs-c li{display:flex;gap:12px;align-items:flex-start}
+.vs-c li:before{flex:none;font:800 16px/1 var(--disp);width:26px;height:26px;display:grid;place-items:center;border-radius:50%;margin-top:1px}
+.vs-no{background:var(--warn)}
+.vs-no li:before{content:"\00d7";background:var(--or);color:var(--ink)}
+.vs-yes{background:var(--mint)}
+.vs-yes li:before{content:"\2713";background:var(--t6);color:#fff}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{font:700 15px/1 var(--body);padding:13px 18px;border-radius:99px;border:2px solid var(--ink);background:#fff;cursor:pointer;color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.panel{display:none;background:var(--mint);border-radius:22px;padding:34px;animation:pop .3s ease-out}
+.panel.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
+.panel h3{font:800 30px/1.1 var(--disp);letter-spacing:-.04em;margin:0 0 12px}
+.panel p{margin:0 0 14px;color:var(--mut);font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:7px 13px;font-weight:700;font-size:14px}
+.mini{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:6px 6px 0 var(--ink);font-size:15px}
+.mini b{font:700 16px/1.3 var(--disp)}
+.mini .r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1.5px dotted var(--line)}
+.mini .r:last-child{border:0}
+.mini .tag{font:700 12px/1 var(--body);padding:4px 9px;border-radius:99px;background:var(--or);color:var(--ink);white-space:nowrap}
+.mini .tag.g{background:var(--t6);color:#fff}
+
+/* maker */
+.maker{background:var(--mint);border-radius:26px;padding:44px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.maker img{width:110px;height:110px;border-radius:26px}
+.maker h2{margin-bottom:10px}
+.maker p{margin:0 0 10px;font-size:19px;max-width:34em}
+
+/* price */
+.price{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:50px;align-items:center}
+.pcard{background:var(--t9);color:#fff;border-radius:26px;padding:34px;position:relative;box-shadow:0 26px 50px -24px rgba(6,48,43,.7)}
+.pbadge{position:absolute;top:-16px;right:22px;background:var(--or);color:var(--ink);font:800 13px/1 var(--disp);padding:10px 14px;border-radius:99px;transform:rotate(3deg)}
+.pcard .amt{font:800 66px/1 var(--disp);letter-spacing:-.06em;margin:6px 0 2px}
+.pcard .amt small{font:500 18px/1 var(--body);letter-spacing:0;color:#BFE6DC}
+.pcard .for{color:#BFE6DC;margin:0 0 20px}
+.pcard ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:11px}
+.pcard li{display:flex;gap:10px}
+.pcard li:before{content:"\2713";color:var(--or);font-weight:800}
+.pcard .btn{width:100%}
+.pcard .fine{font-size:13px;color:#BFE6DC;margin:14px 0 0;text-align:center}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;font-size:19px}
+.steps li:before{content:counter(s);flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px/1 var(--disp)}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:2px solid var(--line);padding:18px 0}
+.faq summary{font:700 19px/1.35 var(--disp);letter-spacing:-.02em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;font:500 28px/1 var(--body);color:var(--t6);transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{margin:10px 0 0;color:var(--mut);max-width:38em}
+
+/* final */
+.final{background:var(--t7);color:#fff;padding:84px 0;text-align:center}
+.final h2{font:800 clamp(32px,5vw,58px)/1.04 var(--disp);letter-spacing:-.05em;margin:0 auto 14px;max-width:14em}
+.final p{color:#D6F1EA;font-size:19px;margin:0 auto 30px;max-width:30em}
+.final .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+footer{background:var(--t9);color:#BFE6DC;padding:36px 0 44px;font-size:15px}
+footer .brand{color:#fff;margin-bottom:12px}
+footer p{margin:5px 0}
+footer a{color:#fff}
+
+/* sticky mobile bar */
+.sticky{display:none}
+
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;padding-top:36px;padding-bottom:56px}
+  .usp{grid-template-columns:1fr}
+  .vs,.panel.on,.price{grid-template-columns:1fr}
+  .maker{grid-template-columns:1fr;padding:30px}
+  .top-nav a.l{display:none}
+  .sec{padding:60px 0}
+  .band{padding:56px 0}
+  .panel{padding:24px}
+  .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+  .sticky .btn{width:100%}
+  body{padding-bottom:78px}
+  .f1{left:0}.f2{right:0}
+  .hero h1{font-size:clamp(38px,11vw,56px)}
+}
+@media (max-width:420px){
+  .float{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .ph-line{clip-path:none}
+  .ph-check path{stroke-dashoffset:0}
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="container nav">
-    <a href="#" class="brand" aria-label="MedScript home">
-      <img class="brand-mark" src="icon-192.png" alt="" width="37" height="37">
-      <span>Med<span>Script</span></span>
-    </a>
-
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#features">Features</a>
-      <a href="#about">Our story</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQs</a>
-    </nav>
-
-    <a class="btn" href="https://wa.me/918949060654?text=Hello%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo.">
-      Book a demo
-    </a>
-  </div>
-</header>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="/"><img src="icon-192.png" alt="" width="38" height="38">MedScript</a>
+  <nav class="top-nav" aria-label="Main">
+    <a class="l" href="#why">Why MedScript</a>
+    <a class="l" href="#features">Features</a>
+    <a class="l" href="#price">Price</a>
+    <a class="l" href="#faq">FAQ</a>
+    <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo" target="_blank" rel="noopener">Book a demo</a>
+  </nav>
+</div></header>
 
 <main>
-
-<!-- HERO -->
-
-<section class="hero">
-  <div class="container hero-grid">
-
-    <div class="hero-copy">
-      <div class="eyebrow">Built for the Indian OPD</div>
-
-      <h1>Your entire OPD.<br>One <span class="blue">simple app.</span></h1>
-
-      <p>
-        Prescriptions, appointments, billing and stock.
-        Everything your clinic needs to run its daily OPD,
-        without juggling multiple apps and registers.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn" href="https://wa.me/918949060654?text=Hello%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo.">
-          Message on WhatsApp to book a demo
-          <span aria-hidden="true">→</span>
-        </a>
-
-        <a class="btn secondary" href="#features">
-          Explore MedScript
-        </a>
-      </div>
-
-      <div class="hero-note">
-        <strong>15-minute personal setup.</strong>
-        No app store. No complicated installation.
-      </div>
-
-      <div class="trust-line">
-        <span><span class="check">✓</span> Made by a practising doctor</span>
-        <span><span class="check">✓</span> Works on phone and laptop</span>
-      </div>
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <h1><span>Book.</span><span>Prescribe.</span><span>Bill.</span><span>One screen.</span></h1>
+    <p class="pain">Register, WhatsApp, bill book, stock notebook. Four places for one patient.</p>
+    <p class="sub">MedScript puts the whole OPD visit on one appointment card: QR booking, prescription, bill, payment and stock. Made by an orthopaedic surgeon for Indian clinics.</p>
+    <div class="hero-cta">
+      <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript%20(founding%20offer)" target="_blank" rel="noopener">Get MedScript for &#8377;3,999/year</a>
+      <a class="btn btn-ghost" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo" target="_blank" rel="noopener">Book a free demo</a>
     </div>
-
-    <div class="demo-wrap">
-      <div class="demo-label">TRY THE INTERACTIVE OPD DEMO</div>
-
-      <div class="demo">
-
-        <div class="demo-top">
-          <div class="demo-title">Today's OPD</div>
-          <div class="live">Live demo</div>
-        </div>
-
-        <div class="demo-patient">
-          <div class="patient-label">SAMPLE PATIENT · OPD #024</div>
-          <div class="patient-name">Rahul Sharma</div>
-          <div class="patient-meta">32 years · Male · Sample patient data</div>
-        </div>
-
-        <div class="workflow">
-          <div class="workflow-track" id="workflow">
-
-            <button class="step active" data-step="0" aria-label="Show booked stage">
-              <span class="step-dot">1</span>
-              <span class="step-name">Booked</span>
-            </button>
-
-            <button class="step" data-step="1" aria-label="Show arrived stage">
-              <span class="step-dot">2</span>
-              <span class="step-name">Arrived</span>
-            </button>
-
-            <button class="step" data-step="2" aria-label="Show prescription stage">
-              <span class="step-dot">3</span>
-              <span class="step-name">Prescription</span>
-            </button>
-
-            <button class="step" data-step="3" aria-label="Show bill stage">
-              <span class="step-dot">4</span>
-              <span class="step-name">Bill</span>
-            </button>
-
-            <button class="step" data-step="4" aria-label="Show paid stage">
-              <span class="step-dot">5</span>
-              <span class="step-name">Paid</span>
-            </button>
-
-          </div>
-        </div>
-
-        <div class="demo-content" aria-live="polite" aria-atomic="true">
-          <div class="content-heading" id="stageTitle">Appointment booked</div>
-          <p class="content-desc" id="stageDescription">
-            The patient books an appointment using your clinic's QR code.
-            The appointment appears in your OPD schedule.
-          </p>
-          <div id="stageDetails">
-            <span class="demo-detail">QR booking</span>
-            <span class="demo-detail">No double-booking</span>
-          </div>
-        </div>
-
-        <div class="demo-bottom">
-          <span class="demo-counter" id="demoCounter">Step 1 of 5</span>
-          <button class="btn" id="nextStep">
-            Next step →
-          </button>
-        </div>
-
-        <div class="demo-hint">
-          Tap any stage above or move through a complete sample visit.
-        </div>
-
-      </div>
-
-      <div class="demo-watermark">One visit. One workflow.</div>
-    </div>
-
+    <p class="offer"><b>Founding price for the first 10 doctors.</b> 7-day money-back. Setup done with you.</p>
+    <ul class="ticks">
+      <li>Works on phone and laptop, nothing from an app store</li>
+      <li>Setup done with you on a short call</li>
+      <li>Billing, stock and prescriptions linked, so nothing is entered twice</li>
+    </ul>
   </div>
-</section>
 
-<!-- WORKFLOW STRIP -->
-
-<div class="workflow-strip">
-  <div class="container strip-inner">
-    <div class="strip-item"><span class="strip-number">01</span> Book appointments</div>
-    <div class="strip-item"><span class="strip-number">02</span> See patients</div>
-    <div class="strip-item"><span class="strip-number">03</span> Write prescriptions</div>
-    <div class="strip-item"><span class="strip-number">04</span> Generate bills</div>
-    <div class="strip-item"><span class="strip-number">05</span> Track payments</div>
-  </div>
-</div>
-
-<!-- FEATURES -->
-
-<section class="section" id="features">
-  <div class="container">
-
-    <div class="section-intro">
-      <div class="eyebrow">Everything in one place</div>
-      <h2>Less paperwork.<br>More time for patients.</h2>
-      <p>
-        Four connected parts of your clinic. Designed around how a
-        doctor actually works during a busy OPD.
-      </p>
-    </div>
-
-    <div class="feature-list">
-
-      <div class="feature-row">
-        <div class="feature-number">01</div>
-        <h3>Prescriptions</h3>
-        <div>
-          <p>
-            Write prescriptions without starting from scratch every time.
-            Use templates, favourite medicines and advice lines that
-            remember what you type. Print the prescription or send a PDF
-            directly on WhatsApp. Once finalized, a prescription is locked.
-          </p>
-          <div class="feature-tags">
-            <span class="tag">Templates</span>
-            <span class="tag">Favourite medicines</span>
-            <span class="tag">WhatsApp PDF</span>
-            <span class="tag">Locked prescriptions</span>
-          </div>
-        </div>
+  <div class="stage">
+    <div class="blob" aria-hidden="true"></div>
+    <div class="float f1" aria-hidden="true">Booked by QR<small>No double-booking</small></div>
+    <div class="float f2" aria-hidden="true">Stock updates<small>when you bill a brace</small></div>
+    <div class="phone" id="phone" role="group" aria-label="Interactive demo of one patient visit">
+      <div class="ph-top"><span>Appointments</span><span class="ph-sample">Sample data</span></div>
+      <div class="ph-prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ph-card">
+        <p class="ph-name">Ramesh Kumar</p>
+        <p class="ph-meta">54 years, knee pain, 5:20 PM</p>
+        <span class="ph-chip" id="chip">Booked</span>
       </div>
-
-      <div class="feature-row">
-        <div class="feature-number">02</div>
-        <h3>Appointments</h3>
-        <div>
-          <p>
-            Let patients book their own appointments by scanning your
-            clinic's QR code. View your day or week, avoid double-booking,
-            and move or cancel an appointment in one tap.
-          </p>
-          <div class="feature-tags">
-            <span class="tag">QR booking</span>
-            <span class="tag">Day and week view</span>
-            <span class="tag">One-tap changes</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-number">03</div>
-        <h3>Billing and payments</h3>
-        <div>
-          <p>
-            Consultation fees fill automatically. Record full or part
-            payments, manage refunds and see your daily billed,
-            collected and pending amounts.
-          </p>
-          <div class="feature-tags">
-            <span class="tag">Auto-filled fees</span>
-            <span class="tag">Part payments</span>
-            <span class="tag">Refunds</span>
-            <span class="tag">Daily summary</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-number">04</div>
-        <h3>Clinic stock</h3>
-        <div>
-          <p>
-            When you add a brace or splint to a patient's bill,
-            the stock count reduces automatically. Get a low-stock
-            flag when an item needs attention.
-          </p>
-          <div class="feature-tags">
-            <span class="tag">Automatic stock deduction</span>
-            <span class="tag">Low-stock flag</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-number">05</div>
-        <h3>Clinical safety</h3>
-        <div>
-          <p>
-            Check allergy and medicine interaction warnings before
-            finalizing a prescription. Orthopaedic assessments show
-            only the fields needed for the selected diagnosis.
-          </p>
-          <div class="feature-tags">
-            <span class="tag">Allergy warnings</span>
-            <span class="tag">Interaction warnings</span>
-            <span class="tag">Diagnosis-specific assessment</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-number">06</div>
-        <h3>Works around your clinic</h3>
-        <div>
-          <p>
-            Use MedScript on your phone or laptop. Keep both in sync,
-            add an optional reception desk and take a backup in one tap.
-            Install it directly from your browser. No app store required.
-          </p>
-          <div class="feature-tags">
-            <span class="tag">Phone and laptop sync</span>
-            <span class="tag">Optional reception desk</span>
-            <span class="tag">One-tap backup</span>
-            <span class="tag">Installable web app</span>
-          </div>
-        </div>
-      </div>
-
+      <div class="ph-body" id="body" aria-live="polite"></div>
+      <button class="ph-btn" id="btn" type="button">Arrived</button>
+      <p class="ph-hint" id="hint">Plays by itself. Tap the button to take over.</p>
     </div>
   </div>
-</section>
+</div></section>
 
-<!-- ABOUT THE DOCTOR -->
-
-<section class="about" id="about">
-  <div class="container about-grid">
-
-    <div class="doctor-card">
-      <div class="doctor-mark">Rx</div>
-      <h3>An orthopaedic surgeon</h3>
-      <p>MS Orthopaedics</p>
-      <p>Jaipur, India</p>
-      <div class="doctor-stamp">BUILT BY A DOCTOR</div>
-    </div>
-
-    <div class="about-copy">
-      <div class="eyebrow">The person behind MedScript</div>
-      <h2>Not built in a boardroom. Built in a clinic.</h2>
-
-      <p>
-        I'm an orthopaedic surgeon based in Jaipur.
-      </p>
-
-      <p>
-        I built MedScript for my own clinics first, so it follows how an
-        OPD actually runs: prescriptions, appointments, bills and stock
-        in one place.
-      </p>
-
-      <p>
-        I am now opening it to a limited group of doctors at a
-        founding price, with personal setup and support.
-      </p>
-
-    </div>
-
+<section class="band" id="why"><div class="wrap">
+  <h2>Why doctors pick MedScript</h2>
+  <div class="usp">
+    <div class="usp-i"><span class="usp-n">1</span><h3>One card runs the visit</h3><p>Every patient is a single appointment card with a single next button: Arrived, Prescription, Bill, Paid. No hopping between apps.</p></div>
+    <div class="usp-i"><span class="usp-n">2</span><h3>Made for ortho clinics</h3><p>Braces and splints come off your stock the moment you bill them. Assessments show only the fields the diagnosis needs.</p></div>
+    <div class="usp-i"><span class="usp-n">3</span><h3>Flat &#8377;3,999 a year</h3><p>One price per doctor. Setup call and support are included. If it is not right in 7 days, you get your money back.</p></div>
   </div>
-</section>
+</div></section>
 
-<!-- PRICING -->
-
-<section class="pricing" id="pricing">
-  <div class="container price-layout">
-
-    <div class="price-copy">
-      <div class="eyebrow">Founding doctor offer</div>
-      <h2>One clinic.<br>One simple price.</h2>
-
-      <p>
-        No monthly subscriptions to remember. No complicated
-        pricing plans. Get the complete MedScript clinic workflow
-        at one annual price.
-      </p>
-
-      <p>
-        The founding price is available for the first 10 doctors.
-      </p>
-
-      <div class="terms">
-        <span class="term">15-minute setup call</span>
-        <span class="term">Email support</span>
-        <span class="term">Phone support</span>
-        <span class="term">7-day money-back guarantee</span>
-      </div>
+<section class="sec"><div class="wrap">
+  <h2>What changes on a busy OPD day</h2>
+  <p class="lead">If your OPD still looks like the left side, MedScript is built for you.</p>
+  <div class="vs">
+    <div class="vs-c vs-no">
+      <h3>Without it</h3>
+      <ul>
+        <li>Bookings in a register or scattered WhatsApp chats</li>
+        <li>Prescriptions written or typed from scratch each time</li>
+        <li>Bills in a notebook, part payments easy to forget</li>
+        <li>Splints and braces counted by hand at month end</li>
+      </ul>
     </div>
-
-    <div class="price-paper">
-      <div class="price-label">MEDSCRIPT · FOUNDING PRICE</div>
-
-      <div class="price-amount">
-        ₹3,999<small>/year</small>
-      </div>
-
-      <div class="price-sub">Per doctor · Annual subscription</div>
-
-      <div class="price-divider"></div>
-
-      <div class="price-list">
-        <div><span>✓</span> Complete clinic workflow</div>
-        <div><span>✓</span> Prescriptions and appointments</div>
-        <div><span>✓</span> Billing and stock management</div>
-        <div><span>✓</span> Personal setup on a 15-minute call</div>
-        <div><span>✓</span> Email and phone support</div>
-        <div><span>✓</span> Payment through UPI</div>
-      </div>
-
-      <a class="btn full" href="https://wa.me/918949060654?text=Hello%2C%20I%20want%20to%20purchase%20MedScript%20at%20the%20founding%20price%20of%20Rs%203%2C999%20per%20year.">
-        Message on WhatsApp to buy →
-      </a>
-
-      <div class="money-back">
-        Try MedScript with confidence. 7-day money-back guarantee.
-      </div>
+    <div class="vs-c vs-yes">
+      <h3>With MedScript</h3>
+      <ul>
+        <li>Patients book by QR on their own phone, slots never double-booked</li>
+        <li>Templates and favourite medicines, finalize and send the PDF on WhatsApp</li>
+        <li>Fees fill in, part payments tracked, daily billed, collected and pending</li>
+        <li>Stock goes down when you bill it, and low items are flagged</li>
+      </ul>
     </div>
-
   </div>
-</section>
+</div></section>
 
-<!-- FAQ -->
+<section class="sec" id="features" style="padding-top:0"><div class="wrap">
+  <h2>Everything the visit needs</h2>
+  <p class="lead">Tap a tab to see how each part works.</p>
+  <div class="tabs" role="tablist" aria-label="Features">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="p0" id="t0">Prescriptions</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p1" id="t1">Appointments</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Billing</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Stock</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">Safety</button>
+  </div>
 
-<section class="faq" id="faq">
-  <div class="container faq-layout">
-
+  <div class="panel on" role="tabpanel" id="p0" aria-labelledby="t0">
     <div>
-      <div class="eyebrow">A few common questions</div>
-      <h2>Before you get started.</h2>
-      <p>
-        A few things you might want to know before bringing
-        MedScript into your clinic.
-      </p>
-
-      <a class="btn secondary" href="https://wa.me/918949060654?text=Hello%2C%20I%20have%20a%20question%20about%20MedScript.">
-        Ask a question on WhatsApp
-      </a>
+      <h3>Prescriptions in a few taps</h3>
+      <p>Templates, favourite medicines and advice lines that remember what you type. Print it or send the PDF on WhatsApp. A finalized prescription is locked.</p>
+      <div class="chips"><span>Templates</span><span>Favourite medicines</span><span>WhatsApp PDF</span><span>Locked once final</span></div>
     </div>
-
-    <div class="faq-list">
-
-      <div class="faq-item open">
-        <button class="faq-question" aria-expanded="true">
-          <span>Do I need to download an app?</span>
-          <span>+</span>
-        </button>
-        <div class="faq-answer">
-          No. MedScript works directly in your browser on your phone
-          or laptop. You can also install it from your browser as a
-          web app. There is no app store download.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          <span>Can my patients book their own appointments?</span>
-          <span>+</span>
-        </button>
-        <div class="faq-answer">
-          Yes. Patients can scan your clinic's QR code on their own
-          phone and book an appointment. Bookings appear in your
-          appointment schedule, with protection against double-booking.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          <span>Can I send prescriptions on WhatsApp?</span>
-          <span>+</span>
-        </button>
-        <div class="faq-answer">
-          Yes. You can print prescriptions or generate a PDF and
-          share it with patients on WhatsApp.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          <span>Can I use MedScript on both my phone and laptop?</span>
-          <span>+</span>
-        </button>
-        <div class="faq-answer">
-          Yes. MedScript supports phone and laptop use with sync
-          between devices. You can also use an optional reception
-          desk setup.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          <span>Is there a free trial or monthly plan?</span>
-          <span>+</span>
-        </button>
-        <div class="faq-answer">
-          There is no free trial. The founding subscription is
-          ₹3,999 per doctor per year. It includes a 7-day
-          money-back guarantee.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          <span>How do I get started and make payment?</span>
-          <span>+</span>
-        </button>
-        <div class="faq-answer">
-          Simply message us on WhatsApp. We will arrange a
-          15-minute setup call, help you get started and guide
-          you through payment by UPI. Email and phone support
-          are also available.
-        </div>
-      </div>
-
+    <div class="mini"><b>Prescription (sample)</b>
+      <div class="r"><span>Diagnosis</span><span>Knee osteoarthritis</span></div>
+      <div class="r"><span>Medicines</span><span>3 from your list</span></div>
+      <div class="r"><span>Advice</span><span>Remembered lines</span></div>
+      <div class="r"><span>Status</span><span class="tag g">Final and locked</span></div>
     </div>
   </div>
-</section>
-
-<!-- FINAL CTA -->
-
-<section class="final-cta">
-  <div class="container cta-grid">
-
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
     <div>
-      <div class="eyebrow">Your OPD, made simpler</div>
-      <h2>Ready to give your clinic a better workflow?</h2>
-      <p>
-        Let's take 15 minutes. I'll walk you through MedScript,
-        show you how it works and help you get started.
-      </p>
+      <h3>Patients book themselves</h3>
+      <p>They scan your QR, sign in with their mobile number, and pick a free slot. You see the day or the week, and move or cancel in one tap.</p>
+      <div class="chips"><span>QR booking</span><span>No double-booking</span><span>Day and week view</span><span>One-tap move</span></div>
     </div>
-
-    <div class="cta-actions">
-      <a class="btn" href="https://wa.me/918949060654?text=Hello%2C%20I%20am%20interested%20in%20MedScript.%20I%20would%20like%20to%20book%20a%2015-minute%20demo.">
-        Book your 15-minute demo →
-      </a>
-
-      <a class="btn secondary" href="https://wa.me/918949060654?text=Hello%2C%20I%20want%20to%20purchase%20MedScript.">
-        Message on WhatsApp to buy
-      </a>
+    <div class="mini"><b>Today (sample)</b>
+      <div class="r"><span>5:00 PM  Meena Devi</span><span class="tag g">Seen</span></div>
+      <div class="r"><span>5:10 PM  Ajay Singh</span><span class="tag">Arrived</span></div>
+      <div class="r"><span>5:20 PM  Ramesh Kumar</span><span class="tag">Booked</span></div>
     </div>
-
   </div>
-</section>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+    <div>
+      <h3>Bills that fill themselves</h3>
+      <p>Your fees are set once. Record full or part payments, handle refunds, and see billed, collected and pending for the day.</p>
+      <div class="chips"><span>Auto-filled fees</span><span>Part payments</span><span>Refunds</span><span>Daily totals</span></div>
+    </div>
+    <div class="mini"><b>Bill (sample)</b>
+      <div class="r"><span>OPD consultation</span><span>&#8377;500</span></div>
+      <div class="r"><span>Knee brace</span><span>&#8377;1,200</span></div>
+      <div class="r"><span><b>Total</b></span><span><b>&#8377;1,700</b></span></div>
+      <div class="r"><span>Status</span><span class="tag g">Paid by UPI</span></div>
+    </div>
+  </div>
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+    <div>
+      <h3>Stock that follows your bills</h3>
+      <p>Add a brace or splint to a bill and your count goes down. Cancel the bill and it goes back up. Items running low are flagged.</p>
+      <div class="chips"><span>Automatic deduction</span><span>Low-stock flag</span></div>
+    </div>
+    <div class="mini"><b>Stock (sample)</b>
+      <div class="r"><span>Knee brace, M</span><span>6 left</span></div>
+      <div class="r"><span>Wrist splint</span><span class="tag">Low: 2 left</span></div>
+      <div class="r"><span>Crepe bandage</span><span>24 left</span></div>
+    </div>
+  </div>
+  <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+    <div>
+      <h3>Checks before you finalize</h3>
+      <p>Allergy and interaction warnings appear before you lock a prescription. Orthopaedic assessments show only what the diagnosis needs.</p>
+      <div class="chips"><span>Allergy warnings</span><span>Interaction warnings</span><span>Diagnosis-based assessment</span></div>
+    </div>
+    <div class="mini"><b>Before finalizing (sample)</b>
+      <div class="r"><span>Allergy check</span><span class="tag g">Clear</span></div>
+      <div class="r"><span>Interaction check</span><span class="tag">1 warning</span></div>
+      <div class="r"><span>Assessment</span><span>Power, sensation</span></div>
+    </div>
+  </div>
+  <p class="lead" style="margin:26px 0 0">Also included: phone and laptop sync, an optional reception desk, and one-tap backup.</p>
+</div></section>
 
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="maker">
+    <img src="icon-512.png" alt="MedScript icon" width="110" height="110">
+    <div>
+      <h2>Built in a clinic, not a boardroom</h2>
+      <p>MedScript is made by an orthopaedic surgeon in Jaipur. It was built for his own clinics first, so it follows how an OPD actually runs.</p>
+      <p>When you write with a question or a problem, it reaches a person who understands clinics.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="price" style="padding-top:0"><div class="wrap">
+  <h2>One price. Everything included.</h2>
+  <p class="lead">If MedScript is not right for you in the first 7 days, you get your money back.</p>
+  <div class="price">
+    <div class="pcard">
+      <span class="pbadge">First 10 doctors</span>
+      <p class="for" style="margin:0">Founding price, per doctor</p>
+      <p class="amt">&#8377;3,999 <small>a year</small></p>
+      <p class="for">Pay by UPI</p>
+      <ul>
+        <li>Prescriptions, bills, stock and reports</li>
+        <li>Appointments with QR booking</li>
+        <li>Sync across your phone and laptop</li>
+        <li>Setup with you on a 15-minute call</li>
+        <li>Email and phone support</li>
+      </ul>
+      <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript%20(founding%20offer)" target="_blank" rel="noopener">Message on WhatsApp to buy</a>
+      <p class="fine">7-day money-back guarantee</p>
+    </div>
+    <div>
+      <h3 style="font:800 26px/1.15 var(--disp);letter-spacing:-.03em;margin:0 0 18px">How you start</h3>
+      <ol class="steps">
+        <li>Message us on WhatsApp.</li>
+        <li>Pay by UPI.</li>
+        <li>We set up your clinic together on a short call.</li>
+        <li>You see your first patient with MedScript.</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap">
+  <h2>Questions doctors ask</h2>
+  <div class="faq">
+    <details><summary>Do I need to install anything from a store?</summary><p>No. Open the link, then choose Install or Add to Home Screen. It opens like an app on your phone or laptop.</p></details>
+    <details><summary>Where is my patient data?</summary><p>On your own device, and copied to your own private account if you turn on sync. Other doctors never see it. Appointments booked by QR hold only name, age, mobile, time, token and reason.</p></details>
+    <details><summary>Does it send WhatsApp messages by itself?</summary><p>No. Each message opens in WhatsApp with the text ready, and you press send. Nothing goes out without you.</p></details>
+    <details><summary>Is it only for orthopaedics?</summary><p>It started with orthopaedics and has ortho tools, but prescriptions, billing, stock and appointments work for any OPD.</p></details>
+    <details><summary>Is there a free trial?</summary><p>No free trial. Instead there is a 7-day money-back guarantee, so you can try it on real patients without risk.</p></details>
+    <details><summary>How do I get help?</summary><p>Email <a href="mailto:orthovault1@gmail.com">orthovault1@gmail.com</a> or message us on WhatsApp. There is also a step-by-step user guide inside the app.</p></details>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>See it on your own patients</h2>
+  <p>A 15-minute call. We show you MedScript and set up your clinic together.</p>
+  <div class="row">
+    <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo" target="_blank" rel="noopener">Book a 15-minute demo</a>
+    <a class="btn btn-white" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript" target="_blank" rel="noopener">Message on WhatsApp to buy</a>
+  </div>
+</div></section>
 </main>
 
-<!-- FOOTER -->
+<footer><div class="wrap">
+  <a class="brand" href="/"><img src="icon-192.png" alt="" width="38" height="38">MedScript</a>
+  <p>Jaipur, India</p>
+  <p><a href="mailto:orthovault1@gmail.com">orthovault1@gmail.com</a></p>
+  <p><a href="privacy.html">Privacy and terms</a> &nbsp;&nbsp; <a href="https://goyaldevarsh-gif.github.io/MedScript/">Open the app</a></p>
+  <p>MedScript is an aid for doctors. The doctor is responsible for every prescription and decision.</p>
+</div></footer>
 
-<footer>
-  <div class="container">
-
-    <div class="footer-top">
-      <div>
-        <a href="#" class="brand footer-brand">
-          <img class="brand-mark" src="icon-192.png" alt="" width="37" height="37">
-          <span>Med<span>Script</span></span>
-        </a>
-
-        <div class="footer-copy">
-          A simpler way to run your clinic.
-          <br>Made by a doctor, for doctors.
-        </div>
-      </div>
-
-      <div class="footer-links">
-        <a href="privacy.html">Privacy policy</a>
-        <a href="https://goyaldevarsh-gif.github.io/MedScript/" target="_blank" rel="noopener noreferrer">Open the app ↗</a>
-        <a href="mailto:orthovault1@gmail.com">Email us</a>
-        <a href="https://wa.me/918949060654?text=Hello%2C%20I%20want%20to%20know%20more%20about%20MedScript.">WhatsApp</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© <span id="year">2026</span> MedScript. All rights reserved.</span>
-      <span>Built with clinical experience in Jaipur, India.</span>
-    </div>
-
-  </div>
-</footer>
+<div class="sticky"><a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo" target="_blank" rel="noopener">Book a 15-minute demo on WhatsApp</a></div>
 
 <script>
-// Interactive patient visit demo
-
-const stages = [
-  {
-    title: "Appointment booked",
-    description: "The patient books an appointment using your clinic's QR code. The appointment appears in your OPD schedule.",
-    details: ["QR booking", "No double-booking"],
-    button: "Mark as arrived"
-  },
-  {
-    title: "Patient has arrived",
-    description: "The patient checks in. You can see your appointment list in the day or week view and manage the queue.",
-    details: ["Arrived", "OPD ready"],
-    button: "Write prescription"
-  },
-  {
-    title: "Prescription created",
-    description: "Choose favourite medicines, use your templates and add advice. Check safety warnings before finalizing.",
-    details: ["Sample prescription", "Safety checks", "PDF / Print"],
-    button: "Generate bill"
-  },
-  {
-    title: "Bill generated",
-    description: "Consultation fees fill automatically. Add a brace or splint if required. The stock count updates with the bill.",
-    details: ["Sample bill: ₹800", "Stock updated"],
-    button: "Record payment"
-  },
-  {
-    title: "Payment recorded",
-    description: "The visit is complete. Your clinic's daily billed, collected and pending amounts are updated.",
-    details: ["Payment recorded", "Visit complete"],
-    button: "Start again"
+(function(){
+  /* phone demo: plays by itself, tap to take over */
+  var body=document.getElementById('body'),btn=document.getElementById('btn'),chip=document.getElementById('chip'),
+      bars=document.querySelectorAll('#prog i'),hint=document.getElementById('hint'),phone=document.getElementById('phone');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var S=[
+    {chip:'Booked',btn:'Arrived',html:'<div><b>Booked by QR</b>Today at 5:20 PM, token 7.<br>The slot is now taken, so nobody else can book it.</div>'},
+    {chip:'Arrived',btn:'Start prescription',html:'<div><b>Waiting at the clinic</b>2 patients ahead.<br>His details are ready for the prescription.</div>'},
+    {chip:'In prescription',btn:'Create bill',html:'<div><b>Prescription</b><span class="ph-line" style="--d:.05s">Knee osteoarthritis</span><span class="ph-line" style="--d:.5s">Tab Paracetamol 650 mg, 1-0-1</span><span class="ph-line" style="--d:1s">Cap Pantoprazole 40 mg, 1-0-0</span><span class="ph-line" style="--d:1.5s">Knee brace. Review in 2 weeks.</span></div>'},
+    {chip:'Bill due',btn:'Mark paid',html:'<div><b>Bill</b><div class="ph-row"><span>OPD consultation</span><span>&#8377;500</span></div><div class="ph-row"><span>Knee brace, from stock</span><span>&#8377;1,200</span></div><div class="ph-row tot"><span>Total</span><span id="tot">&#8377;0</span></div><span style="font-size:12px;color:#4A5F5C">Brace count goes down by 1.</span></div>'},
+    {chip:'Paid',btn:'Start again',html:'<div><svg class="ph-check" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M13 25l8 8 14-16"/></svg><span class="ph-big">Paid &#8377;1,700</span><br>By UPI. A follow-up reminder is one tap away.</div>'}
+  ];
+  var s=0,last=0,visible=true;
+  function count(){
+    var el=document.getElementById('tot'); if(!el)return;
+    if(reduce){el.textContent='₹1,700';return;}
+    var t0=performance.now();
+    (function f(t){var p=Math.min(1,(t-t0)/700);el.textContent='₹'+Math.round(1700*p).toLocaleString('en-IN');if(p<1)requestAnimationFrame(f);})(t0);
   }
-];
+  function draw(){
+    var d=S[s];body.innerHTML=d.html;chip.textContent=d.chip;btn.textContent=d.btn;
+    for(var i=0;i<bars.length;i++)bars[i].className=i<=s?'on':'';
+    if(s===3)count();
+  }
+  function next(user){ s=(s+1)%S.length; if(user){last=Date.now();hint.textContent='Tap the button to move to the next step.';} draw(); }
+  btn.addEventListener('click',function(e){e.stopPropagation();next(true);});
+  phone.addEventListener('click',function(){last=Date.now();});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting;}).observe(phone);}
+  if(!reduce){setInterval(function(){ if(visible && !document.hidden && Date.now()-last>7000) next(false); },3200);}
+  else{hint.textContent='Tap the button to move to the next step.';}
+  draw();
 
-let currentStage = 0;
-
-const title = document.getElementById("stageTitle");
-const description = document.getElementById("stageDescription");
-const details = document.getElementById("stageDetails");
-const counter = document.getElementById("demoCounter");
-const nextButton = document.getElementById("nextStep");
-const stepButtons = document.querySelectorAll(".step");
-
-function showStage(index) {
-  currentStage = index;
-  const stage = stages[index];
-
-  title.textContent = stage.title;
-  description.textContent = stage.description;
-  counter.textContent = `Step ${index + 1} of 5`;
-  nextButton.textContent = stage.button + " →";
-
-  details.innerHTML = "";
-
-  stage.details.forEach(item => {
-    const tag = document.createElement("span");
-    tag.className = "demo-detail";
-    tag.textContent = item;
-    details.appendChild(tag);
-  });
-
-  stepButtons.forEach((button, i) => {
-    button.classList.toggle("active", i === index);
-    button.classList.toggle("completed", i < index);
-
-    const dot = button.querySelector(".step-dot");
-    dot.textContent = i < index ? "✓" : String(i + 1);
-
-    if (i === index) {
-      button.setAttribute("aria-current", "step");
-    } else {
-      button.removeAttribute("aria-current");
-    }
-  });
-}
-
-nextButton.addEventListener("click", () => {
-  showStage(currentStage === stages.length - 1 ? 0 : currentStage + 1);
-});
-
-stepButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    showStage(Number(button.dataset.step));
-  });
-});
-
-// FAQ accordion
-
-document.querySelectorAll(".faq-question").forEach(button => {
-  button.addEventListener("click", () => {
-    const item = button.closest(".faq-item");
-    const isOpen = item.classList.contains("open");
-
-    document.querySelectorAll(".faq-item").forEach(other => {
-      other.classList.remove("open");
-      other.querySelector(".faq-question").setAttribute("aria-expanded", "false");
-    });
-
-    if (!isOpen) {
-      item.classList.add("open");
-      button.setAttribute("aria-expanded", "true");
-    }
-  });
-});
-
-// Footer year
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
+  /* feature tabs */
+  var tabs=[].slice.call(document.querySelectorAll('.tab')),panels=[].slice.call(document.querySelectorAll('.panel'));
+  function show(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;});panels.forEach(function(p,j){p.classList.toggle('on',j===i);});}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i);});t.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=(i+1)%tabs.length;show(n);tabs[n].focus();}
+    if(e.key==='ArrowLeft'){var m=(i-1+tabs.length)%tabs.length;show(m);tabs[m].focus();}
+  });});
+})();
 </script>
-
 </body>
 </html>
