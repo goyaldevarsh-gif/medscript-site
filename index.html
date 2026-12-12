@@ -114,6 +114,8 @@ img{max-width:100%}
 .dots button{width:10px;height:10px;border-radius:99px;border:0;background:#B5D4CC;padding:0;cursor:pointer;transition:width .25s,background .25s}
 .dots button[aria-current="true"]{width:30px;background:var(--t7)}
 .dev{width:min(290px,72%);position:relative;z-index:2;border:9px solid #121c1b;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -22px rgba(6,48,43,.55)}.dev img{display:block;width:100%;height:auto}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.vids figure{margin:0}.vids figcaption{margin-top:10px;font-size:15px;color:var(--mut)}.vids figcaption b{display:block;font:700 17px var(--disp);color:var(--ink)}
+@media(max-width:760px){.vids{grid-template-columns:1fr}}
 .vid{margin:0 auto;max-width:880px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px -28px rgba(6,48,43,.45);background:#0B6B5E}.vid video{display:block;width:100%;height:auto}
 .mini.big{width:min(380px,92%);position:relative;z-index:2;font-size:16px}
 .slides .hero-in{padding-bottom:96px}
@@ -422,9 +424,12 @@ footer a{color:#fff}
 </div></section>
 
 <section class="sec" id="tour" style="padding-top:0"><div class="wrap">
-  <h2>Watch the 2-minute tour</h2>
-  <p class="lead">Setup and every feature, with a voiceover. Sample data shown.</p>
-  <div class="vid"><video controls preload="metadata" playsinline poster="shots/demo-poster.webp"><source src="demo.mp4" type="video/mp4"></video></div>
+  <h2>Watch MedScript in action</h2>
+  <p class="lead">A quick look, or the full tour with voiceover. Sample data shown.</p>
+  <div class="vids">
+    <figure><div class="vid"><video controls preload="metadata" playsinline poster="shots/demo-short-poster.webp"><source src="demo-short.mp4" type="video/mp4"></video></div><figcaption><b>Quick look</b>45 seconds, with captions</figcaption></figure>
+    <figure><div class="vid"><video controls preload="metadata" playsinline poster="shots/demo-poster.webp"><source src="demo.mp4" type="video/mp4"></video></div><figcaption><b>Full tour</b>2 minutes, setup and every feature, with voiceover</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="sec" id="inside" style="padding-top:0"><div class="wrap">
