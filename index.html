@@ -99,6 +99,22 @@ img{max-width:100%}
 .f2{right:-22px;bottom:14%;transform:rotate(3deg);animation-delay:-2s}
 @keyframes bob{50%{translate:0 -8px}}
 
+
+/* hero slider */
+.slides{display:grid;overflow:hidden}
+.slide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(60px);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .6s ease}
+.slide.out{transform:translateX(-60px)}
+.hh{font:800 clamp(34px,4.6vw,54px)/1.06 var(--disp);letter-spacing:-.045em;margin:0 0 20px;max-width:12em}
+.ctl{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:center;gap:14px}
+.arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font:400 26px/1 var(--body);color:var(--t9);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.arr:hover{border-color:var(--t6);color:var(--t6)}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;background:#B5D4CC;padding:0;cursor:pointer;transition:width .25s,background .25s}
+.dots button[aria-current="true"]{width:30px;background:var(--t7)}
+.mini.big{width:min(380px,92%);position:relative;z-index:2;font-size:16px}
+.slides .hero-in{padding-bottom:96px}
+
 /* USP band */
 .band{background:var(--mint);color:var(--ink);padding:72px 0}
 .band h2{font:800 clamp(28px,4vw,44px)/1.08 var(--disp);letter-spacing:-.04em;margin:0 0 36px;max-width:16em}
@@ -206,12 +222,14 @@ footer a{color:#fff}
   .sticky .btn{width:100%}
   body{padding-bottom:78px}
   .f1{left:0}.f2{right:0}
-  .hero h1{font-size:clamp(32px,9vw,44px)}
+  .hh,.hero h1{font-size:clamp(30px,8.6vw,42px)}
+  .slides .hero-in{padding-bottom:84px}
 }
 @media (max-width:420px){
   .float{display:none}
 }
 @media (prefers-reduced-motion:reduce){
+  .slide{transform:none!important}
   *,*:before,*:after{animation:none!important;transition:none!important}
   .ph-line{clip-path:none}
   .ph-check path{stroke-dashoffset:0}
@@ -233,7 +251,9 @@ footer a{color:#fff}
 </div></header>
 
 <main>
-<section class="hero"><div class="wrap hero-in">
+<section class="hero" role="region" aria-roledescription="carousel" aria-label="MedScript highlights"><div class="wrap">
+<div class="slides" id="slides">
+<div class="slide on" aria-hidden="false"><div class="hero-in">
   <div>
     <h1>Run your whole OPD from one screen.</h1>
     <p class="sub">MedScript is clinic software for Indian doctors. Every patient is one appointment card that carries the visit from QR booking to prescription, bill, payment and stock. Made by an orthopaedic surgeon.</p>
@@ -265,6 +285,10 @@ footer a{color:#fff}
       <p class="ph-hint" id="hint">Plays by itself. Tap the button to take over.</p>
     </div>
   </div>
+</div></div>
+<div class="slide" aria-hidden="true"><div class="hero-in"><div><h2 class="hh">Patients book themselves. No double-booking.</h2><p class="sub">They scan your QR, pick a free slot on their own phone, and the card appears on your screen. You move or cancel in one tap.</p><div class="hero-cta"><a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo" target="_blank" rel="noopener">Book a free demo</a><a class="btn btn-ghost" href="#price">See plans</a></div><ul class="ticks"><li>QR booking, no app for patients</li><li>Day and week view</li><li>Moves and cancels in one tap</li></ul></div><div class="stage"><div class="blob" aria-hidden="true"></div><div class="mini big"><b>Today (sample)</b><div class="r"><span>5:00 PM  Meena Devi</span><span class="tag g">Seen</span></div><div class="r"><span>5:10 PM  Ajay Singh</span><span class="tag">Arrived</span></div><div class="r"><span>5:20 PM  Ramesh Kumar</span><span class="tag">Booked by QR</span></div><div class="r"><span>5:30 PM  Free slot</span><span class="tag g">Open</span></div></div></div></div></div><div class="slide" aria-hidden="true"><div class="hero-in"><div><h2 class="hh">Prescribe in a few taps.</h2><p class="sub">Templates, favourite medicines and advice lines that remember what you type. Send the PDF on WhatsApp.</p><div class="hero-cta"><a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo" target="_blank" rel="noopener">Book a free demo</a><a class="btn btn-ghost" href="#price">See plans</a></div><ul class="ticks"><li>Allergy and interaction warnings</li><li>Locked once finalized</li><li>Ortho assessments only when needed</li></ul></div><div class="stage"><div class="blob" aria-hidden="true"></div><div class="mini big"><b>Prescription (sample)</b><div class="r"><span>Diagnosis</span><span>Knee osteoarthritis</span></div><div class="r"><span>Tab Paracetamol 650 mg</span><span>1-0-1</span></div><div class="r"><span>Cap Pantoprazole 40 mg</span><span>1-0-0</span></div><div class="r"><span>Advice</span><span>Review in 2 weeks</span></div><div class="r"><span>Status</span><span class="tag g">Final and locked</span></div></div></div></div></div><div class="slide" aria-hidden="true"><div class="hero-in"><div><h2 class="hh">Bill and stock, already linked.</h2><p class="sub">Fees fill in, part payments are tracked, and the brace or splint you bill comes off your stock by itself.</p><div class="hero-cta"><a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo" target="_blank" rel="noopener">Book a free demo</a><a class="btn btn-ghost" href="#price">See plans</a></div><ul class="ticks"><li>Daily billed, collected and pending</li><li>Low-stock flag</li><li>Refunds handled</li></ul></div><div class="stage"><div class="blob" aria-hidden="true"></div><div class="mini big"><b>Bill (sample)</b><div class="r"><span>OPD consultation</span><span>&#8377;500</span></div><div class="r"><span>Knee brace, from stock</span><span>&#8377;1,200</span></div><div class="r"><span><b>Total</b></span><span><b>&#8377;1,700</b></span></div><div class="r"><span>Payment</span><span class="tag g">Paid by UPI</span></div><div class="r"><span>Knee brace, M</span><span class="tag">5 left</span></div></div></div></div></div>
+</div>
+<div class="ctl" aria-label="Slide controls"><button class="arr" id="prev" type="button" aria-label="Previous slide">&#8249;</button><div class="dots" id="dots"></div><button class="arr" id="next" type="button" aria-label="Next slide">&#8250;</button></div>
 </div></section>
 
 <section class="band" id="why"><div class="wrap">
@@ -502,6 +526,34 @@ footer a{color:#fff}
     if(e.key==='ArrowRight'){var n=(i+1)%tabs.length;show(n);tabs[n].focus();}
     if(e.key==='ArrowLeft'){var m=(i-1+tabs.length)%tabs.length;show(m);tabs[m].focus();}
   });});
+
+  /* hero slider */
+  (function(){
+    var sl=[].slice.call(document.querySelectorAll('.slide')),dotsEl=document.getElementById('dots'),cur=0,timer=null,hold=false,
+        dur=[11000,6500,6500,6500],reduce2=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dots=sl.map(function(_,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Go to slide '+(i+1));b.addEventListener('click',function(){go(i,true);});dotsEl.appendChild(b);return b;});
+    function go(n,user){
+      n=(n+sl.length)%sl.length; if(n===cur&&!user)return;
+      sl[cur].classList.remove('on');sl[cur].classList.add('out');sl[cur].setAttribute('aria-hidden','true');
+      (function(o){setTimeout(function(){o.classList.remove('out');},650);})(sl[cur]);
+      cur=n; sl[cur].classList.remove('out');sl[cur].classList.add('on');sl[cur].setAttribute('aria-hidden','false');
+      dots.forEach(function(d,i){d.setAttribute('aria-current',i===cur?'true':'false');});
+      sched();
+    }
+    function sched(){clearTimeout(timer); if(reduce2||hold)return; timer=setTimeout(function(){go(cur+1);},dur[cur]||6500);}
+    document.getElementById('prev').addEventListener('click',function(){go(cur-1,true);});
+    document.getElementById('next').addEventListener('click',function(){go(cur+1,true);});
+    var box=document.getElementById('slides');
+    box.addEventListener('mouseenter',function(){hold=true;clearTimeout(timer);});
+    box.addEventListener('mouseleave',function(){hold=false;sched();});
+    box.addEventListener('focusin',function(){hold=true;clearTimeout(timer);});
+    box.addEventListener('focusout',function(){hold=false;sched();});
+    var x0=null;
+    box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    box.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1),true);},{passive:true});
+    document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(timer);else sched();});
+    dots[0].setAttribute('aria-current','true'); sched();
+  })();
 })();
 </script>
 </body>
