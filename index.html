@@ -624,9 +624,9 @@ footer a{color:#fff}
     if(document.getElementById('cf-h').value){return;}
     if(!r||!m){st.textContent='Please fill in both boxes.';st.style.color='#b42318';return;}
     b.disabled=true;st.style.color='';st.textContent='Sending...';
-    fetch('https://formsubmit.co/ajax/support@medscript.co.in',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:'MedScript website message',_template:'table',_captcha:'false',name:'Website message',email:r.indexOf('@')>0?r:'noreply@medscript.co.in',reply_contact:r,message:m})})
-    .then(function(x){return x.json().then(function(j){return x.ok&&(j.success===true||j.success==='true');});})
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:'9d94ea4f-69ab-4527-a81f-e375a3d4a22c',subject:'MedScript website message',from_name:'MedScript website',email:r.indexOf('@')>0?r:undefined,message:m+'\n\nReply to: '+r,botcheck:''})})
+    .then(function(x){return x.json().then(function(j){return x.ok&&j.success===true;});})
     .then(function(ok){if(ok){cf.reset();st.style.color='#067647';st.textContent='Sent. We will reply within a working day.';}else{throw 0;}})
     .catch(function(){st.style.color='#b42318';st.textContent='Could not send. Please email support@medscript.co.in.';})
     .then(function(){b.disabled=false;});
