@@ -32,12 +32,11 @@ img{max-width:100%}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;font:700 16px/1 var(--body);padding:17px 26px;border-radius:12px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
-.btn-or{background:var(--or);color:var(--ink);box-shadow:0 6px 0 var(--or2)}
-.btn-or:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--or2)}
-.btn-or:active{transform:translateY(6px);box-shadow:0 0 0 var(--or2)}
-.btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 16px/1 var(--body);padding:17px 26px;border-radius:10px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.btn-or{background:var(--or);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.btn-or:hover{background:#FF8A36;box-shadow:0 6px 16px -6px rgba(232,101,0,.6)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--t6);color:var(--t7)}
 .btn-white{background:#fff;color:var(--t9)}
 .btn-white:hover{background:var(--mint)}
 
@@ -49,13 +48,12 @@ img{max-width:100%}
 .top-nav{display:flex;align-items:center;gap:26px}
 .top-nav a.l{font-weight:500;text-decoration:none;color:var(--mut)}
 .top-nav a.l:hover{color:var(--ink)}
-.top .btn{padding:12px 18px;font-size:15px;box-shadow:0 4px 0 var(--or2)}
+.top .btn{padding:11px 18px;font-size:15px}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--mint) 0,#fff 100%)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:84px}
-.hero h1{font:800 clamp(40px,6vw,72px)/1.02 var(--disp);letter-spacing:-.05em;margin:0 0 20px}
-.hero h1 span{display:block}
+.hero h1{font:800 clamp(36px,5vw,58px)/1.06 var(--disp);letter-spacing:-.045em;margin:0 0 20px;max-width:12em}
 .pain{font:700 19px/1.35 var(--disp);color:var(--t7);margin:0 0 12px;letter-spacing:-.02em}
 .offer{margin:0 0 22px;font-size:15px;color:var(--mut)}
 .offer b{color:var(--ink)}
@@ -67,15 +65,15 @@ img{max-width:100%}
 
 /* phone demo */
 .stage{position:relative;display:grid;place-items:center;padding:34px 0}
-.blob{position:absolute;inset:6% 4%;background:var(--t7);border-radius:42% 58% 55% 45%/50% 45% 55% 50%;animation:morph 14s ease-in-out infinite alternate}
+.blob{position:absolute;inset:6% 4%;background:var(--mint2);border-radius:42% 58% 55% 45%/50% 45% 55% 50%;animation:morph 14s ease-in-out infinite alternate}
 @keyframes morph{to{border-radius:58% 42% 45% 55%/45% 58% 42% 55%;transform:rotate(6deg)}}
-.phone{position:relative;width:min(310px,86vw);background:#fff;border:10px solid var(--ink);border-radius:36px;padding:14px 14px 16px;box-shadow:0 30px 60px -20px rgba(6,48,43,.55);cursor:pointer}
+.phone{position:relative;width:min(310px,86vw);background:#fff;border:7px solid #1B2B2A;border-radius:34px;padding:14px 14px 16px;box-shadow:0 30px 60px -20px rgba(6,48,43,.55);cursor:pointer}
 .ph-top{display:flex;justify-content:space-between;align-items:center;font:700 14px/1 var(--disp);margin-bottom:10px}
 .ph-sample{font:600 11px/1 var(--body);background:var(--mint2);color:var(--t9);padding:4px 8px;border-radius:99px}
 .ph-prog{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:12px}
 .ph-prog i{height:5px;border-radius:3px;background:var(--line);transition:background .3s}
 .ph-prog i.on{background:var(--t6)}
-.ph-card{border:2px solid var(--ink);border-radius:14px;padding:11px 12px;margin-bottom:10px}
+.ph-card{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:10px}
 .ph-name{font:700 16px/1.2 var(--disp);margin:0}
 .ph-meta{font-size:12px;color:var(--mut);margin:2px 0 0}
 .ph-chip{display:inline-block;margin-top:8px;font:700 11px/1 var(--body);padding:5px 9px;border-radius:99px;background:var(--or);color:var(--ink)}
@@ -92,24 +90,24 @@ img{max-width:100%}
 .ph-check circle{fill:var(--t6)}
 .ph-check path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .15s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.ph-btn{width:100%;font:700 15px/1 var(--body);padding:14px;border-radius:11px;border:0;background:var(--ink);color:#fff;cursor:pointer}
-.ph-btn:hover{background:var(--t7)}
+.ph-btn{width:100%;font:700 15px/1 var(--body);padding:14px;border-radius:10px;border:0;background:var(--t7);color:#fff;cursor:pointer}
+.ph-btn:hover{background:var(--t9)}
 .ph-hint{text-align:center;font-size:11px;color:var(--mut);margin:8px 0 0}
-.float{position:absolute;z-index:3;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;font:700 13px/1.2 var(--disp);box-shadow:4px 4px 0 var(--ink);animation:bob 4s ease-in-out infinite}
+.float{position:absolute;z-index:3;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:700 13px/1.2 var(--disp);box-shadow:0 10px 24px -10px rgba(6,48,43,.35);animation:bob 4s ease-in-out infinite}
 .float small{display:block;font:500 11px/1.3 var(--body);color:var(--mut)}
 .f1{left:-26px;top:14%;transform:rotate(-4deg)}
 .f2{right:-22px;bottom:14%;transform:rotate(3deg);animation-delay:-2s}
 @keyframes bob{50%{translate:0 -8px}}
 
 /* USP band */
-.band{background:var(--t9);color:#fff;padding:72px 0}
+.band{background:var(--mint);color:var(--ink);padding:72px 0}
 .band h2{font:800 clamp(28px,4vw,44px)/1.08 var(--disp);letter-spacing:-.04em;margin:0 0 36px;max-width:16em}
 .usp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.usp-i{background:var(--t7);border-radius:18px;padding:26px;transition:transform .2s,background .2s}
-.usp-i:hover{transform:translateY(-6px);background:var(--t6)}
+.usp-i{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 1px 2px rgba(6,48,43,.05);transition:box-shadow .2s}
+.usp-i:hover{box-shadow:0 10px 30px -12px rgba(6,48,43,.25)}
 .usp-i h3{font:700 22px/1.2 var(--disp);letter-spacing:-.03em;margin:0 0 10px}
-.usp-i p{margin:0;color:#D6F1EA}
-.usp-n{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--or);color:var(--ink);font:800 20px/1 var(--disp);margin-bottom:16px}
+.usp-i p{margin:0;color:var(--mut)}
+.usp-n{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--mint2);color:var(--t7);font:800 20px/1 var(--disp);margin-bottom:16px}
 
 /* generic section */
 .sec{padding:84px 0}
@@ -118,7 +116,7 @@ img{max-width:100%}
 
 /* before after */
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.vs-c{border-radius:20px;padding:28px}
+.vs-c{border-radius:18px;padding:28px;border:1px solid var(--line)}
 .vs-c h3{font:700 22px/1.2 var(--disp);letter-spacing:-.03em;margin:0 0 16px}
 .vs-c ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .vs-c li{display:flex;gap:12px;align-items:flex-start}
@@ -130,15 +128,15 @@ img{max-width:100%}
 
 /* tabs */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.tab{font:700 15px/1 var(--body);padding:13px 18px;border-radius:99px;border:2px solid var(--ink);background:#fff;cursor:pointer;color:var(--ink)}
-.tab[aria-selected="true"]{background:var(--ink);color:#fff}
-.panel{display:none;background:var(--mint);border-radius:22px;padding:34px;animation:pop .3s ease-out}
+.tab{font:600 15px/1 var(--body);padding:12px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--mut)}
+.tab[aria-selected="true"]{background:var(--t7);border-color:var(--t7);color:#fff}
+.panel{display:none;background:#F4FAF8;border:1px solid var(--line);border-radius:22px;padding:34px;animation:pop .3s ease-out}
 .panel.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
 .panel h3{font:800 30px/1.1 var(--disp);letter-spacing:-.04em;margin:0 0 12px}
 .panel p{margin:0 0 14px;color:var(--mut);font-size:18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:7px 13px;font-weight:700;font-size:14px}
-.mini{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:6px 6px 0 var(--ink);font-size:15px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-weight:700;font-size:14px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 14px 30px -16px rgba(6,48,43,.3);font-size:15px}
 .mini b{font:700 16px/1.3 var(--disp)}
 .mini .r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1.5px dotted var(--line)}
 .mini .r:last-child{border:0}
@@ -153,19 +151,19 @@ img{max-width:100%}
 
 /* price */
 .price{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:50px;align-items:center}
-.pcard{background:var(--t9);color:#fff;border-radius:26px;padding:34px;position:relative;box-shadow:0 26px 50px -24px rgba(6,48,43,.7)}
-.pbadge{position:absolute;top:-16px;right:22px;background:var(--or);color:var(--ink);font:800 13px/1 var(--disp);padding:10px 14px;border-radius:99px;transform:rotate(3deg)}
+.pcard{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:34px;position:relative;box-shadow:0 24px 50px -26px rgba(6,48,43,.35)}
+.pbadge{position:absolute;top:-14px;right:22px;background:var(--t7);color:#fff;font:700 13px/1 var(--body);padding:9px 14px;border-radius:99px}
 .pcard .amt{font:800 66px/1 var(--disp);letter-spacing:-.06em;margin:6px 0 2px}
-.pcard .amt small{font:500 18px/1 var(--body);letter-spacing:0;color:#BFE6DC}
-.pcard .for{color:#BFE6DC;margin:0 0 20px}
+.pcard .amt small{font:500 18px/1 var(--body);letter-spacing:0;color:var(--mut)}
+.pcard .for{color:var(--mut);margin:0 0 20px}
 .pcard ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:11px}
 .pcard li{display:flex;gap:10px}
-.pcard li:before{content:"\2713";color:var(--or);font-weight:800}
+.pcard li:before{content:"\2713";color:var(--t6);font-weight:800}
 .pcard .btn{width:100%}
-.pcard .fine{font-size:13px;color:#BFE6DC;margin:14px 0 0;text-align:center}
+.pcard .fine{font-size:13px;color:var(--mut);margin:14px 0 0;text-align:center}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;font-size:19px}
-.steps li:before{content:counter(s);flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px/1 var(--disp)}
+.steps li:before{content:counter(s);flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--t7);color:#fff;font:700 16px/1 var(--disp)}
 
 /* faq */
 .faq{max-width:780px}
@@ -177,9 +175,9 @@ img{max-width:100%}
 .faq p{margin:10px 0 0;color:var(--mut);max-width:38em}
 
 /* final */
-.final{background:var(--t7);color:#fff;padding:84px 0;text-align:center}
+.final{background:var(--mint);color:var(--ink);padding:84px 0;text-align:center}
 .final h2{font:800 clamp(32px,5vw,58px)/1.04 var(--disp);letter-spacing:-.05em;margin:0 auto 14px;max-width:14em}
-.final p{color:#D6F1EA;font-size:19px;margin:0 auto 30px;max-width:30em}
+.final p{color:var(--mut);font-size:19px;margin:0 auto 30px;max-width:30em}
 .final .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
 footer{background:var(--t9);color:#BFE6DC;padding:36px 0 44px;font-size:15px}
@@ -191,7 +189,7 @@ footer a{color:#fff}
 .sticky{display:none}
 
 @media (max-width:900px){
-  .hero-in{grid-template-columns:1fr;padding-top:36px;padding-bottom:56px}
+  .hero-in{grid-template-columns:1fr;padding-top:32px;padding-bottom:52px}
   .usp{grid-template-columns:1fr}
   .vs,.panel.on,.price{grid-template-columns:1fr}
   .maker{grid-template-columns:1fr;padding:30px}
@@ -203,7 +201,7 @@ footer a{color:#fff}
   .sticky .btn{width:100%}
   body{padding-bottom:78px}
   .f1{left:0}.f2{right:0}
-  .hero h1{font-size:clamp(38px,11vw,56px)}
+  .hero h1{font-size:clamp(32px,9vw,44px)}
 }
 @media (max-width:420px){
   .float{display:none}
@@ -232,18 +230,16 @@ footer a{color:#fff}
 <main>
 <section class="hero"><div class="wrap hero-in">
   <div>
-    <h1><span>Book.</span><span>Prescribe.</span><span>Bill.</span><span>One screen.</span></h1>
-    <p class="pain">Register, WhatsApp, bill book, stock notebook. Four places for one patient.</p>
-    <p class="sub">MedScript puts the whole OPD visit on one appointment card: QR booking, prescription, bill, payment and stock. Made by an orthopaedic surgeon for Indian clinics.</p>
+    <h1>Run your whole OPD from one screen.</h1>
+    <p class="sub">MedScript is clinic software for Indian doctors. Every patient is one appointment card that carries the visit from QR booking to prescription, bill, payment and stock. Made by an orthopaedic surgeon.</p>
     <div class="hero-cta">
-      <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript%20(founding%20offer)" target="_blank" rel="noopener">Get MedScript for &#8377;3,999/year</a>
-      <a class="btn btn-ghost" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo" target="_blank" rel="noopener">Book a free demo</a>
+      <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo" target="_blank" rel="noopener">Book a free demo</a>
+      <a class="btn btn-ghost" href="#why">See what it does</a>
     </div>
-    <p class="offer"><b>Founding price for the first 10 doctors.</b> 7-day money-back. Setup done with you.</p>
     <ul class="ticks">
       <li>Works on phone and laptop, nothing from an app store</li>
       <li>Setup done with you on a short call</li>
-      <li>Billing, stock and prescriptions linked, so nothing is entered twice</li>
+      <li>Prescription, bill and stock linked, so nothing is entered twice</li>
     </ul>
   </div>
 
@@ -267,11 +263,11 @@ footer a{color:#fff}
 </div></section>
 
 <section class="band" id="why"><div class="wrap">
-  <h2>Why doctors pick MedScript</h2>
+  <h2>What MedScript gives your clinic</h2>
   <div class="usp">
     <div class="usp-i"><span class="usp-n">1</span><h3>One card runs the visit</h3><p>Every patient is a single appointment card with a single next button: Arrived, Prescription, Bill, Paid. No hopping between apps.</p></div>
     <div class="usp-i"><span class="usp-n">2</span><h3>Made for ortho clinics</h3><p>Braces and splints come off your stock the moment you bill them. Assessments show only the fields the diagnosis needs.</p></div>
-    <div class="usp-i"><span class="usp-n">3</span><h3>Flat &#8377;3,999 a year</h3><p>One price per doctor. Setup call and support are included. If it is not right in 7 days, you get your money back.</p></div>
+    <div class="usp-i"><span class="usp-n">3</span><h3>Set up with you, supported after</h3><p>We configure your clinic together on a short call, and you reach a real person by phone or email when you need help.</p></div>
   </div>
 </div></section>
 
@@ -388,12 +384,12 @@ footer a{color:#fff}
 </div></section>
 
 <section class="sec" id="price" style="padding-top:0"><div class="wrap">
-  <h2>One price. Everything included.</h2>
+  <h2>Simple pricing</h2>
   <p class="lead">If MedScript is not right for you in the first 7 days, you get your money back.</p>
   <div class="price">
     <div class="pcard">
-      <span class="pbadge">First 10 doctors</span>
-      <p class="for" style="margin:0">Founding price, per doctor</p>
+      <span class="pbadge">Founding price: first 10 doctors</span>
+      <p class="for" style="margin:0">Per doctor</p>
       <p class="amt">&#8377;3,999 <small>a year</small></p>
       <p class="for">Pay by UPI</p>
       <ul>
@@ -403,7 +399,7 @@ footer a{color:#fff}
         <li>Setup with you on a 15-minute call</li>
         <li>Email and phone support</li>
       </ul>
-      <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript%20(founding%20offer)" target="_blank" rel="noopener">Message on WhatsApp to buy</a>
+      <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript%20(founding%20offer)" target="_blank" rel="noopener">Get MedScript</a>
       <p class="fine">7-day money-back guarantee</p>
     </div>
     <div>
@@ -435,7 +431,7 @@ footer a{color:#fff}
   <p>A 15-minute call. We show you MedScript and set up your clinic together.</p>
   <div class="row">
     <a class="btn btn-or" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20book%20a%2015-minute%20MedScript%20demo" target="_blank" rel="noopener">Book a 15-minute demo</a>
-    <a class="btn btn-white" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript" target="_blank" rel="noopener">Message on WhatsApp to buy</a>
+    <a class="btn btn-ghost" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript" target="_blank" rel="noopener">Get MedScript, &#8377;3,999/year</a>
   </div>
 </div></section>
 </main>
