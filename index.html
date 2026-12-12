@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MedScript: book, prescribe, bill. One screen for your whole OPD.</title>
-<meta name="description" content="One appointment card runs the whole OPD visit: QR booking, prescription, bill, payment and stock. Built by an orthopaedic surgeon. Plans from Rs 299 a month.">
+<meta name="description" content="MedScript is clinic software for orthopaedic doctors: QR booking, prescription, bill, payment and stock on one appointment card. Built by an orthopaedic surgeon. Plans from Rs 299 a month.">
 <meta name="theme-color" content="#0B6B5E">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -59,6 +59,7 @@ img{max-width:100%}
 .offer b{color:var(--ink)}
 .hero .sub{font-size:20px;line-height:1.5;color:var(--mut);max-width:30em;margin:0 0 28px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.onlyortho{display:inline-block;margin:0 0 18px;padding:7px 13px;border-radius:99px;background:#fff;border:1px solid var(--line);font:600 14px/1.2 var(--body);color:var(--t7)}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:500}
 .ticks li{display:flex;gap:10px;align-items:center}
 .ticks li:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--t6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
@@ -114,6 +115,21 @@ img{max-width:100%}
 .dots button[aria-current="true"]{width:30px;background:var(--t7)}
 .mini.big{width:min(380px,92%);position:relative;z-index:2;font-size:16px}
 .slides .hero-in{padding-bottom:96px}
+
+
+/* app screenshots */
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:start}
+.shots figure{margin:0}
+.sh{height:420px;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 18px 40px -22px rgba(6,48,43,.4)}
+.sh img{display:block;width:100%;height:auto}
+.shots figcaption{margin-top:14px;font-size:15px;color:var(--mut)}
+.shots figcaption b{display:block;color:var(--ink);font:700 17px/1.3 var(--disp);margin-bottom:2px}
+.fine2{margin:22px 0 0;color:var(--mut);font-size:14px}
+@media (max-width:900px){
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -22px;padding:4px 22px 14px}
+  .shots figure{flex:0 0 72%;scroll-snap-align:start}
+  .sh{height:380px}
+}
 
 /* USP band */
 .band{background:var(--mint);color:var(--ink);padding:72px 0}
@@ -244,6 +260,7 @@ footer a{color:#fff}
   <nav class="top-nav" aria-label="Main">
     <a class="l" href="#why">Why MedScript</a>
     <a class="l" href="#features">Features</a>
+    <a class="l" href="#inside">Screens</a>
     <a class="l" href="#price">Price</a>
     <a class="l" href="#faq">FAQ</a>
     <a class="btn btn-or" href="mailto:orthovault1@gmail.com?subject=MedScript%20demo%20request&body=Hi%2C%0AI%20would%20like%20a%2015-minute%20MedScript%20demo.%0A%0AName%3A%0AClinic%3A%0APhone%3A">Book a demo</a>
@@ -256,11 +273,12 @@ footer a{color:#fff}
 <div class="slide on" aria-hidden="false"><div class="hero-in">
   <div>
     <h1>Run your whole OPD from one screen.</h1>
-    <p class="sub">MedScript is clinic software for Indian doctors. Every patient is one appointment card that carries the visit from QR booking to prescription, bill, payment and stock. Made by an orthopaedic surgeon.</p>
+    <p class="sub">MedScript is clinic software for orthopaedic doctors in India. Every patient is one appointment card that carries the visit from QR booking to prescription, bill, payment and stock. Made by an orthopaedic surgeon.</p>
     <div class="hero-cta">
       <a class="btn btn-or" href="mailto:orthovault1@gmail.com?subject=MedScript%20demo%20request&body=Hi%2C%0AI%20would%20like%20a%2015-minute%20MedScript%20demo.%0A%0AName%3A%0AClinic%3A%0APhone%3A">Book a free demo</a>
       <a class="btn btn-ghost" href="#why">See what it does</a>
     </div>
+    <p class="onlyortho">For orthopaedic clinics. Other specialities coming soon.</p>
     <ul class="ticks">
       <li>Works on phone and laptop, nothing from an app store</li>
       <li>Setup done with you on a short call</li>
@@ -401,6 +419,18 @@ footer a{color:#fff}
   <p class="lead" style="margin:26px 0 0">Also included: phone and laptop sync, an optional reception desk, and one-tap backup.</p>
 </div></section>
 
+<section class="sec" id="inside" style="padding-top:0"><div class="wrap">
+  <h2>See it inside the app</h2>
+  <p class="lead">Real screens from MedScript, shown with sample patients.</p>
+  <div class="shots">
+    <figure><div class="sh"><img src="shots/prescription.webp" width="640" height="1294" loading="lazy" alt="MedScript prescription form with orthopaedic red flags and examination chips"></div><figcaption><b>Ortho prescription form</b>Red flags, examination chips and suggested investigations for the diagnosis.</figcaption></figure>
+    <figure><div class="sh"><img src="shots/billing.webp" width="640" height="1026" loading="lazy" alt="MedScript billing screen with collected, billed and pending totals"></div><figcaption><b>Billing</b>Collected, billed and pending for the day, with part payments.</figcaption></figure>
+    <figure><div class="sh"><img src="shots/stock.webp" width="640" height="1012" loading="lazy" alt="MedScript stock screen for braces, splints and bandages with low-stock flag"></div><figcaption><b>Stock</b>Braces, splints and bandages with a low-stock flag.</figcaption></figure>
+    <figure><div class="sh"><img src="shots/reports.webp" width="640" height="1637" loading="lazy" alt="MedScript reports screen with billed by type and collected by mode"></div><figcaption><b>Reports</b>What you billed and collected, by type and by payment mode.</figcaption></figure>
+  </div>
+  <p class="fine2">Screens show sample data.</p>
+</div></section>
+
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="maker">
     <img src="icon-512.png" alt="MedScript icon" width="110" height="110">
@@ -461,7 +491,7 @@ footer a{color:#fff}
     <details><summary>Do I need to install anything from a store?</summary><p>No. Open the link, then choose Install or Add to Home Screen. It opens like an app on your phone or laptop.</p></details>
     <details><summary>Where is my patient data?</summary><p>On your own device, and copied to your own private account if you turn on sync. Other doctors never see it. Appointments booked by QR hold only name, age, mobile, time, token and reason.</p></details>
     <details><summary>Does it send WhatsApp messages by itself?</summary><p>No. Each message opens in WhatsApp with the text ready, and you press send. Nothing goes out without you.</p></details>
-    <details><summary>Is it only for orthopaedics?</summary><p>It started with orthopaedics and has ortho tools, but prescriptions, billing, stock and appointments work for any OPD.</p></details>
+    <details><summary>Is it only for orthopaedics?</summary><p>Right now, yes. MedScript is built for orthopaedic clinics: site and side, ortho assessments, braces, splints and plaster. Other specialities are coming soon.</p></details>
     <details><summary>How do I get help?</summary><p>Email <a href="mailto:orthovault1@gmail.com">orthovault1@gmail.com</a> and we reply within a working day. There is also a step-by-step user guide inside the app.</p></details>
   </div>
 </div></section>
@@ -481,6 +511,7 @@ footer a{color:#fff}
   <p>Jaipur, India</p>
   <p><a href="mailto:orthovault1@gmail.com">orthovault1@gmail.com</a></p>
   <p><a href="privacy.html">Privacy and terms</a> &nbsp;&nbsp; <a href="https://goyaldevarsh-gif.github.io/MedScript/">Open the app</a></p>
+  <p>MedScript is built for orthopaedics. Other specialities coming soon.</p>
   <p>MedScript is an aid for doctors. The doctor is responsible for every prescription and decision.</p>
 </div></footer>
 
