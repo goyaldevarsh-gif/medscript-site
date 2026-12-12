@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedScript: prescriptions, bills and appointments for Indian clinics</title>
+<meta name="description" content="One simple app for your OPD: prescriptions, bills, stock and patient appointments by QR. Built by an orthopaedic surgeon. Works on phone and laptop.">
+<style>
+:root{--ink:#0b1220;--mut:#4a5568;--line:#e2e8f0;--bg:#fff;--soft:#f4f7fb;--brand:#0f766e;--brand2:#0b5c56;--warm:#fff7e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand2)}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.5px;color:var(--ink);text-decoration:none}.logo b{color:var(--brand)}
+.btn{display:inline-block;background:var(--brand);color:#fff;font-weight:800;padding:14px 22px;border-radius:12px;text-decoration:none;border:2px solid var(--brand)}
+.btn:hover{background:var(--brand2)}
+.btn.o{background:#fff;color:var(--brand2)}
+.hero{padding:40px 0 56px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;letter-spacing:-1.5px;margin:0 0 16px;font-weight:900}
+h1 em{font-style:normal;color:var(--brand)}
+.lead{font-size:20px;color:var(--mut);max-width:640px;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.small{font-size:14px;color:var(--mut);margin-top:12px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.8px;margin:0 0 10px;font-weight:900}
+.sub{color:var(--mut);margin:0 0 28px;max-width:640px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;counter-reset:s}
+.flow div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;font-weight:800;counter-increment:s}
+.flow div:before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-size:14px;margin-bottom:8px}
+.flow span{display:block;font-weight:500;color:var(--mut);font-size:14px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;color:var(--mut)}
+.doc{background:var(--warm);border-radius:18px;padding:28px;border:1px solid #f1dfb4}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:stretch}
+.plan{border:2px solid var(--brand);border-radius:18px;padding:26px}
+.plan .p{font-size:44px;font-weight:900;letter-spacing:-1px}.plan .p small{font-size:16px;font-weight:600;color:var(--mut)}
+.plan ul{padding-left:20px;margin:14px 0}.plan li{margin:6px 0}
+.tag{display:inline-block;background:var(--brand);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:800;cursor:pointer}details p{margin:8px 0 0;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><a class="logo" href="/">Med<b>Script</b></a><a class="btn o" href="#price">Pricing</a></nav>
+
+<header class="hero">
+<h1>Your whole OPD in <em>one simple app.</em></h1>
+<p class="lead">Prescriptions, bills, stock and patient appointments. Patients book from a QR code. You finish the visit in a few taps and send the prescription on WhatsApp.</p>
+<div class="cta"><a class="btn" href="#price">Get MedScript</a><a class="btn o" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20see%20a%20MedScript%20demo" target="_blank" rel="noopener">Book a 15-min demo on WhatsApp</a></div>
+<p class="small">Works on phone and laptop. Nothing to install from a store. 7-day money-back.</p>
+</header>
+</div>
+
+<section><div class="w">
+<h2>One flow for every patient</h2>
+<p class="sub">No jumping between five apps. Each appointment card shows only the next step.</p>
+<div class="flow">
+<div>Patient books<span>Scans the QR, picks a free slot</span></div>
+<div>Arrived<span>One tap at the clinic</span></div>
+<div>Prescription<span>Opens with patient details filled</span></div>
+<div>Bill<span>Fees and stock fill in by themselves</span></div>
+<div>Paid<span>Cash, UPI or card. Part payments too</span></div>
+<div>Follow-up<span>A WhatsApp reminder, one tap</span></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>What you get</h2>
+<p class="sub">Only what a busy OPD needs.</p>
+<div class="grid">
+<div class="card"><h3>Fast prescriptions</h3><p>Templates, favourite medicines, advice lines that remember what you type. Print or share a PDF on WhatsApp.</p></div>
+<div class="card"><h3>Bills that fill themselves</h3><p>Set your fees once. Part payments, refunds, and daily Billed, Collected and Pending reports.</p></div>
+<div class="card"><h3>Stock linked to billing</h3><p>Add a brace or splint to a bill and the count goes down. Low-stock items are flagged.</p></div>
+<div class="card"><h3>Appointments by QR</h3><p>Patients book on their own phone. No double-booking. You see the day or the week at a glance.</p></div>
+<div class="card"><h3>Safety checks</h3><p>Allergy and interaction warnings before you finalize. Finalized prescriptions are locked.</p></div>
+<div class="card"><h3>Phone and laptop together</h3><p>Sign in on each device and your patients, prescriptions and bills stay the same everywhere.</p></div>
+<div class="card"><h3>Orthopaedic assessments</h3><p>The assessment card shows only what the diagnosis needs, such as power, sensation or a score.</p></div>
+<div class="card"><h3>Optional reception desk</h3><p>A receptionist checks patients in. The desk shows no prescriptions or history.</p></div>
+</div>
+</div></section>
+
+<section><div class="w"><div class="doc">
+<h2>Made by a doctor, for doctors</h2>
+<p style="margin:0;max-width:680px">MedScript is built by Dr. Devarsh Goyal, an orthopaedic surgeon in Jaipur, and used in his own clinics. It is designed around how an OPD actually runs, not around how software is usually sold. Questions or problems go straight to a person who understands clinics.</p>
+</div></div></section>
+
+<section id="price"><div class="w">
+<h2>Simple pricing</h2>
+<p class="sub">One plan. Everything included. If it is not right for you in 7 days, you get your money back.</p>
+<div class="price">
+<div class="plan"><span class="tag">Founding doctors: first 10</span>
+<div class="p">₹3,999 <small>/ year, per doctor</small></div>
+<ul><li>Prescriptions, bills, stock, reports</li><li>Appointments with QR booking</li><li>Sync across your phone and laptop</li><li>Setup help on a 15-minute call</li><li>Email and phone support</li><li>7-day money-back</li></ul>
+<a class="btn" href="https://wa.me/918949060654?text=Hi%2C%20I%20want%20to%20buy%20MedScript%20(founding%20offer)" target="_blank" rel="noopener">Get it on WhatsApp</a>
+<p class="small">Pay by UPI. Your account is set up the same day.</p></div>
+<div class="card"><h3>How to start</h3>
+<ol style="padding-left:20px;margin:8px 0 0;color:var(--mut)"><li>Message us on WhatsApp or email.</li><li>Pay by UPI.</li><li>We set up your clinic on a short call.</li><li>You see your first patient with MedScript.</li></ol></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>Common questions</h2>
+<details><summary>Do I need to install anything from a store?</summary><p>No. Open the link, then choose Install or Add to Home Screen. It then opens like an app on your phone or laptop.</p></details>
+<details><summary>Where is my patient data?</summary><p>On your own device, and copied to your own private account if you turn on sync. Other doctors never see it. Appointments held in the booking cloud contain only name, age, mobile, time, token and reason.</p></details>
+<details><summary>Does it send WhatsApp messages by itself?</summary><p>No. Each message opens in WhatsApp with the text ready, and you press send. Nothing goes out without you.</p></details>
+<details><summary>Is it only for orthopaedics?</summary><p>It started with orthopaedics and has ortho-specific tools, but prescriptions, billing, stock and appointments work for any OPD.</p></details>
+<details><summary>What if I do not like it?</summary><p>Tell us within 7 days and we refund you.</p></details>
+<details><summary>Can I back up my data?</summary><p>Yes. One tap downloads a backup file you can restore on any device.</p></details>
+<details><summary>How do I get help?</summary><p>Email <a href="mailto:orthovault1@gmail.com">orthovault1@gmail.com</a> or message us on WhatsApp. There is also a user guide inside the app.</p></details>
+</div></section>
+
+<footer><div class="w">
+<div><b>MedScript</b> · Jaipur, India · <a href="mailto:orthovault1@gmail.com">orthovault1@gmail.com</a> · <a href="privacy.html">Privacy and terms</a> · <a href="https://goyaldevarsh-gif.github.io/MedScript/">Open the app</a></div>
+<p>MedScript is an aid for doctors. The doctor is responsible for every prescription and decision.</p>
+</div></footer>
+</body>
+</html>
